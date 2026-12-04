@@ -2,6 +2,7 @@
 import sharp from "sharp";
 import { writeFile } from "node:fs/promises";
 import dataset from "../core/dataset.ts";
+import clubPortraits from "./club-portraits.json" with { type: "json" };
 const { groups } = dataset;
 const headers = {
   "User-Agent": "PikselArena/1.0 (https://github.com/blackmons5/dip-project)",
@@ -70,6 +71,12 @@ for (const [category, g] of groups.entries())
       artist = "Pokémon / Nintendo / Creatures / GAME FREAK";
       license =
         "Resmî Pokémon çizimi. Karakter ve görsel hakları sahiplerine aittir.";
+    } else if (clubPortraits[name]) {
+      const portrait = clubPortraits[name];
+      url = portrait.image;
+      source = portrait.page;
+      artist = portrait.club;
+      license = "Resmî kulüp portresi. Tüm hakları saklıdır.";
     } else {
       const summary = await (
         await get(
