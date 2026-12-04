@@ -1,0 +1,130 @@
+import { deck, groups } from "./dataset";
+export const ROUND_MS = 30000,
+  STAGE_MS = 6000;
+export const stageAt = (start: number, now: number) =>
+  Math.min(4, Math.max(0, Math.floor((now - start) / STAGE_MS)));
+export const points = (stage: number) => 1000 - 200 * stage;
+export type Player = {
+  name: string;
+  score: number;
+  answer?: number;
+  earned?: number;
+};
+export type Room = {
+  pin: string;
+  host: string;
+  solo: boolean;
+  status: "lobby" | "round" | "result" | "final";
+  idx: number;
+  start: number;
+  players: Record<string, Player>;
+  deck: ReturnType<typeof deck>;
+};
+export function fresh(pin: string, host: string, solo: boolean): Room {
+  return {
+    pin,
+    host,
+    solo,
+    status: solo ? "round" : "lobby",
+    idx: 0,
+    start: Date.now(),
+    players: solo ? { [host]: { name: "Sen", score: 0 } } : {},
+    deck: deck(),
+  };
+}
+export function phase(r: Room, now: number) {
+  return r.status === "round" && now >= r.start + ROUND_MS
+    ? "result"
+    : r.status;
+}
+export function act(
+  r: Room,
+  token: string,
+  op: string,
+  round: number,
+  choice: number,
+  name: string,
+  now: number,
+) {
+  const state = phase(r, now),
+    p = r.players[token];
+  if (op === "join") {
+    if (
+      state !== "lobby" ||
+      !name ||
+      name.length > 24 ||
+      Object.keys(r.players).length >= 100
+    )
+      throw Error("Lobi katılıma kapalı veya takma ad geçersiz.");
+    if (
+      Object.values(r.players).some(
+        (x) => x.name.toLocaleLowerCase("tr") === name.toLocaleLowerCase("tr"),
+      )
+    )
+      throw Error("Bu takma ad kullanılıyor.");
+    r.players[token] = { name, score: 0 };
+    return;
+  }
+  if (round !== r.idx) throw Error("Tur değişti.");
+  if (op === "answer") {
+    if (
+      state !== "round" ||
+      !p ||
+      p.answer !== undefined ||
+      !Number.isInteger(choice) ||
+      choice < 0 ||
+      choice > 3
+    )
+      throw Error("Yanıt kabul edilmedi.");
+    const q = r.deck[r.idx];
+    p.answer = choice;
+    p.earned = q.choices[choice] === q.name ? points(stageAt(r.start, now)) : 0;
+    p.score += p.earned;
+    if (Object.values(r.players).every((x) => x.answer !== undefined))
+      r.status = "result";
+    return;
+  }
+  if (
+    token !== r.host ||
+    op !== "next" ||
+    !["result", "lobby"].includes(state) ||
+    !Object.keys(r.players).length
+  )
+    throw Error("Oyun ilerletilemiyor.");
+  if (state === "result" && r.idx === 24) {
+    r.status = "final";
+    return;
+  }
+  if (state === "result") r.idx++;
+  r.start = now;
+  r.status = "round";
+  Object.values(r.players).forEach((x) => {
+    delete x.answer;
+    delete x.earned;
+  });
+}
+export function snapshot(r: Room, token: string, now: number) {
+  if (token !== r.host && !r.players[token])
+    throw Error("Oturuma yeniden katıl.");
+  const status = phase(r, now),
+    q = r.deck[r.idx],
+    p = r.players[token],
+    g = groups[q.category];
+  return {
+    pin: r.pin,
+    host: token === r.host,
+    solo: r.solo,
+    status,
+    idx: r.idx,
+    start: r.start,
+    now,
+    category: g.title,
+    method: g.method,
+    choices: status === "round" || status === "result" ? q.choices : [],
+    correct: status === "result" ? q.name : null,
+    me: p ? { ...p } : null,
+    ranking: Object.values(r.players)
+      .map(({ name, score }) => ({ name, score }))
+      .sort((a, b) => b.score - a.score),
+  };
+}

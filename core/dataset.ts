@@ -1,0 +1,82 @@
+export const groups = [
+  {
+    title: "Manifest",
+    method: "Gauss bulanıklaştırma",
+    kind: "blur",
+    names: [
+      "Hilal Yelekçi",
+      "Lidya Pınar",
+      "Mina Solak",
+      "Sueda Uluca",
+      "Zeynep Sude Oktay",
+      "Esin Bahat",
+    ],
+  },
+  {
+    title: "Pokémon",
+    method: "Eşikleme",
+    kind: "threshold",
+    names: [
+      "Pikachu",
+      "Bulbasaur",
+      "Charmander",
+      "Squirtle",
+      "Jigglypuff",
+      "Eevee",
+    ],
+  },
+  {
+    title: "Futbolcular",
+    method: "Pikselleştirme",
+    kind: "pixel",
+    names: [
+      "Lionel Messi",
+      "Cristiano Ronaldo",
+      "Kylian Mbappé",
+      "Erling Haaland",
+      "Mohamed Salah",
+      "Arda Güler",
+      "Vinícius Júnior",
+    ],
+  },
+  {
+    title: "Film yıldızları",
+    method: "Gürültü",
+    kind: "noise",
+    names: [
+      "Zendaya",
+      "Keanu Reeves",
+      "Emma Stone",
+      "Tom Cruise",
+      "Margot Robbie",
+      "Will Smith",
+    ],
+  },
+] as const;
+export const questions = groups.flatMap((g, category) =>
+  Array.from(g.names, (name, index) => ({
+    name,
+    category,
+    index,
+    asset: `assets/${g.kind}-${index}.png`,
+  })),
+);
+export function shuffle<T>(items: readonly T[]): T[] {
+  const copy = [...items];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+export function deck() {
+  return shuffle(questions).map((q) => ({
+    ...q,
+    choices: shuffle([
+      q.name,
+      ...shuffle<string>(
+        groups[q.category].names.filter((n) => n !== q.name),
+      ).slice(0, 3),
+    ]),
+  }));
+}
