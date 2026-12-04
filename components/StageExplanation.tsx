@@ -50,8 +50,8 @@ export function StageExplanation({
           ? `Downsampled longest edge: ${p.resolution} px`
           : `Küçültülen görselin uzun kenarı: ${p.resolution} piksel`;
         description = en
-          ? "The image is reduced by averaging colors over each source area. Nearest-neighbor enlargement turns those averages into solid blocks. Watch the crest and facial features emerge as the grid gains pixels."
-          : "Görsel küçültülürken her bölgenin ortalama rengi alınır. En yakın komşuyla tekrar büyütülünce bu renkler tek renkli bloklara dönüşür. Çözünürlük arttıkça formadaki arma ve yüz hatları seçilir.";
+          ? "The image is reduced by averaging colors over each source area. Nearest-neighbor enlargement turns those averages into solid blocks. Watch the edges and facial features emerge as the grid gains pixels."
+          : "Görsel küçültülürken her bölgenin ortalama rengi alınır. En yakın komşuyla tekrar büyütülünce bu renkler tek renkli bloklara dönüşür. Çözünürlük arttıkça kenarlar ve yüz hatları seçilir.";
         break;
       case "noise": {
         const percent = Math.round((p.noise / 255) * 100);

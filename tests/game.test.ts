@@ -11,12 +11,14 @@ import {
   reveal,
 } from "../core/dip";
 import { metrics } from "../core/metrics";
-test("26 soru, benzersiz dört seçenek ve ortak deste", () => {
+test("26 normal ve 5 bonus soru, benzersiz dört seçenek ve ortak deste", () => {
   const r = fresh("123456", "host", false);
   assert.deepEqual(
-    [0, 1, 2, 3].map((c) => questions.filter((q) => q.category === c).length),
-    [6, 6, 8, 6],
+    [0, 1, 2, 3, 4].map((c) => questions.filter((q) => q.category === c).length),
+    [6, 6, 8, 6, 5],
   );
+  assert.ok(r.deck.slice(0, 26).every(q => q.category !== 4));
+  assert.deepEqual(r.deck.slice(26).map(q => q.name).sort(), ["Shahram", "Zahra", "Aslı Bay", "Hilal", "Cafer Çalışkan"].sort());
   for (const q of r.deck) {
     assert.equal(new Set(q.choices).size, 4);
     assert.ok(q.choices.includes(q.name));
@@ -37,9 +39,9 @@ test("26 soru, benzersiz dört seçenek ve ortak deste", () => {
   assert.throws(() => act(r, "b", "answer", 0, correct, "", 31000));
   assert.equal(stageAt(1000, 30999), 4);
 });
-test("26 tur ve final", () => {
+test("31 tur ve final", () => {
   const r = fresh("123456", "host", true);
-  for (let i = 0; i < 26; i++) {
+  for (let i = 0; i < 31; i++) {
     act(r, "host", "answer", i, 0, "", r.start + 100);
     act(r, "host", "next", i, 0, "", r.start + 200);
   }

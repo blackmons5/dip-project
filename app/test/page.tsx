@@ -28,7 +28,7 @@ export default function TestPage() {
             }}
           >
             {groups.map((g, c) => (
-              <optgroup label={t(g.title)} key={g.kind}>
+              <optgroup label={t(g.title)} key={g.id}>
                 {questions.map((item, i) =>
                   item.category === c ? (
                     <option key={i} value={i}>

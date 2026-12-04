@@ -12,7 +12,7 @@ export function StageImage({
   onLoad?: () => void;
 }) {
   const { t } = useLanguage();
-  const src = `/practice/${groups[question.category].kind}-${question.index}-${stage}.png`;
+  const src = `/practice/${groups[question.category].id}-${question.index}-${stage}.png`;
   return (
     <div className="stagebox practice-image">
       <img src={src} alt={alt} onLoad={onLoad} />

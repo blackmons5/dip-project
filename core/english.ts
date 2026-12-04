@@ -1,4 +1,5 @@
 export const english: Readonly<Record<string, string>> = {
+  "Bonus Tur (?)": "Bonus Round (?)",
   "Seçilen aşama": "Selected stage",
   "Oyun salonu": "Game lobby",
   Laboratuvar: "Laboratory",

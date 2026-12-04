@@ -144,10 +144,10 @@ export default function Home() {
           <LayoutGrid /> {t("Kategoriler")}
         </h2>
         <div className="cat-grid">
-          {groups.map(({ title: name, method, kind, names }) => (
+          {groups.map(({ title: name, method, kind, names, id }) => (
             <article className="cat" key={name}>
               <div className={"catpic " + kind}>
-                <img alt="" src={"/art/" + kind + ".png"} />
+                {id === "bonus" ? <strong aria-hidden="true">?</strong> : <img alt="" src={"/art/" + kind + ".png"} />}
               </div>
               <div>
                 <h4>{t(name)}</h4>

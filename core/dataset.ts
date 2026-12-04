@@ -1,6 +1,7 @@
 export const groups = [
   {
     title: "Manifest",
+    id: "blur",
     method: "Gauss bulanıklaştırma",
     kind: "blur",
     names: [
@@ -14,6 +15,7 @@ export const groups = [
   },
   {
     title: "Pokémon",
+    id: "threshold",
     method: "Eşikleme",
     kind: "threshold",
     names: [
@@ -27,6 +29,7 @@ export const groups = [
   },
   {
     title: "Futbolcular",
+    id: "pixel",
     method: "Pikselleştirme",
     kind: "pixel",
     names: [
@@ -42,6 +45,7 @@ export const groups = [
   },
   {
     title: "Film yıldızları",
+    id: "noise",
     method: "Tuz-biber gürültüsü",
     kind: "noise",
     names: [
@@ -53,13 +57,20 @@ export const groups = [
       "Will Smith",
     ],
   },
+  {
+    id: "bonus",
+    title: "Bonus Tur (?)",
+    kind: "pixel",
+    method: "Pikselleştirme",
+    names: ["Shahram", "Zahra", "Aslı Bay", "Hilal", "Cafer Çalışkan"],
+  },
 ] as const;
 export const questions = groups.flatMap((g, category) =>
   Array.from(g.names, (name, index) => ({
     name,
     category,
     index,
-    asset: `assets/${g.kind}-${index}.png`,
+    asset: `assets/${g.id}-${index}.png`,
   })),
 );
 export function shuffle<T>(items: readonly T[]): T[] {
@@ -71,7 +82,9 @@ export function shuffle<T>(items: readonly T[]): T[] {
   return copy;
 }
 export function deck() {
-  return shuffle(questions).map((q) => ({
+  const normal = questions.filter(q => groups[q.category].id !== "bonus");
+  const bonus = questions.filter(q => groups[q.category].id === "bonus");
+  return [...shuffle(normal), ...shuffle(bonus)].map((q) => ({
     ...q,
     choices: shuffle([
       q.name,

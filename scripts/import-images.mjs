@@ -48,7 +48,7 @@ const plain = (s) =>
     .trim();
 for (const [category, g] of groups.entries())
   for (const [idx, name] of g.names.entries()) {
-    if (category === 0) {
+    if (category === 0 || g.id === "bonus") {
       credits.push(
         "- **" + name + "** · Proje sahibi tarafından sağlanan portre.",
       );
@@ -113,7 +113,7 @@ for (const [category, g] of groups.entries())
         withoutEnlargement: true,
       })
       .png({ palette: true, colours: 256 })
-      .toFile("assets/" + g.kind + "-" + idx + ".png");
+      .toFile("assets/" + g.id + "-" + idx + ".png");
     credits.push(
       "- **" +
         name +
