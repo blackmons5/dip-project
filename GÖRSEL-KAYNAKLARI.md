@@ -1,13 +1,13 @@
 # Görsel kaynakları
 
-Fotoğraflar oyun için küçültülüp PNG biçimine dönüştürüldü. Manifest portreleri Bursa konser karesinden kırpıldı. Üye sırası [grup maddesindeki fotoğraf açıklamasına](https://tr.wikipedia.org/wiki/Manifest_(m%C3%BCzik_grubu)) dayanır. Oyun sırasında uygulanan görüntü işleme aşamaları türetilmiş gösterimlerdir. Her fotoğraf kendi kaynak lisansını korur.
+Fotoğraflar oyun için küçültülüp PNG biçimine dönüştürüldü. Manifest portreleri proje sahibi tarafından sağlandı. Özgün yayıncı ve lisans bilgisi belirtilmedi. Oyun sırasında uygulanan görüntü işleme aşamaları türetilmiş gösterimlerdir. Her fotoğraf kendi kaynak lisansını korur.
 
-- **Hilal Yelekçi** · ZethRod · [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en) · [Kaynak](https://commons.wikimedia.org/wiki/File:Manifest_Bursa_050626.jpg)
-- **Lidya Pınar** · ZethRod · [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en) · [Kaynak](https://commons.wikimedia.org/wiki/File:Manifest_Bursa_050626.jpg)
-- **Mina Solak** · ZethRod · [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en) · [Kaynak](https://commons.wikimedia.org/wiki/File:Manifest_Bursa_050626.jpg)
-- **Sueda Uluca** · ZethRod · [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en) · [Kaynak](https://commons.wikimedia.org/wiki/File:Manifest_Bursa_050626.jpg)
-- **Zeynep Sude Oktay** · ZethRod · [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en) · [Kaynak](https://commons.wikimedia.org/wiki/File:Manifest_Bursa_050626.jpg)
-- **Esin Bahat** · ZethRod · [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en) · [Kaynak](https://commons.wikimedia.org/wiki/File:Manifest_Bursa_050626.jpg)
+- **Hilal Yelekçi** · Proje sahibi tarafından sağlanan portre.
+- **Lidya Pınar** · Proje sahibi tarafından sağlanan portre.
+- **Mina Solak** · Proje sahibi tarafından sağlanan portre.
+- **Sueda Uluca** · Proje sahibi tarafından sağlanan portre.
+- **Zeynep Sude Oktay** · Proje sahibi tarafından sağlanan portre.
+- **Esin Bahat** · Proje sahibi tarafından sağlanan portre.
 - **Pikachu** · Pokémon / Nintendo / Creatures / GAME FREAK · Resmî Pokémon çizimi. Karakter ve görsel hakları sahiplerine aittir. · [Kaynak](https://github.com/PokeAPI/sprites/blob/master/sprites/pokemon/other/official-artwork/25.png)
 - **Bulbasaur** · Pokémon / Nintendo / Creatures / GAME FREAK · Resmî Pokémon çizimi. Karakter ve görsel hakları sahiplerine aittir. · [Kaynak](https://github.com/PokeAPI/sprites/blob/master/sprites/pokemon/other/official-artwork/1.png)
 - **Charmander** · Pokémon / Nintendo / Creatures / GAME FREAK · Resmî Pokémon çizimi. Karakter ve görsel hakları sahiplerine aittir. · [Kaynak](https://github.com/PokeAPI/sprites/blob/master/sprites/pokemon/other/official-artwork/4.png)

@@ -37,14 +37,6 @@ async function commons(title) {
   infoCache.set(title, info);
   return info;
 }
-const crops = [
-  [171, 116, 91, 118],
-  [580, 52, 118, 153],
-  [480, 69, 105, 136],
-  [319, 120, 85, 110],
-  [246, 117, 84, 109],
-  [390, 112, 88, 114],
-];
 const ids = [25, 1, 4, 7, 39, 133],
   credits = [];
 const plain = (s) =>
@@ -55,12 +47,17 @@ const plain = (s) =>
     .trim();
 for (const [category, g] of groups.entries())
   for (const [idx, name] of g.names.entries()) {
+    if (category === 0) {
+      credits.push(
+        "- **" + name + "** · Proje sahibi tarafından sağlanan portre.",
+      );
+      continue;
+    }
     let url,
       source,
       artist,
       license,
-      licenseUrl = "",
-      crop;
+      licenseUrl = "";
     if (category === 1) {
       url =
         "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/" +
@@ -74,42 +71,33 @@ for (const [category, g] of groups.entries())
       license =
         "Resmî Pokémon çizimi. Karakter ve görsel hakları sahiplerine aittir.";
     } else {
-      let title = "File:Manifest Bursa 050626.jpg";
-      if (category !== 0) {
-        const summary = await (
-          await get(
-            "https://en.wikipedia.org/api/rest_v1/page/summary/" +
-              encodeURIComponent(name.replaceAll(" ", "_")),
-          )
-        ).json();
-        const original = summary.originalimage?.source;
-        if (!original) throw Error("Portre bulunamadı: " + name);
-        title =
-          "File:" +
-          decodeURIComponent(
-            new URL(original).pathname
-              .split("/")
-              .at(original.includes("/thumb/") ? -2 : -1),
-          );
-      }
+      const summary = await (
+        await get(
+          "https://en.wikipedia.org/api/rest_v1/page/summary/" +
+            encodeURIComponent(name.replaceAll(" ", "_")),
+        )
+      ).json();
+      const original = summary.originalimage?.source;
+      if (!original) throw Error("Portre bulunamadı: " + name);
+      const title =
+        "File:" +
+        decodeURIComponent(
+          new URL(original).pathname
+            .split("/")
+            .at(original.includes("/thumb/") ? -2 : -1),
+        );
       const info = await commons(title),
         m = info.extmetadata;
-      url = category === 0 ? info.url : info.thumburl || info.url;
+      url = info.thumburl || info.url;
       source = info.descriptionurl;
       artist = plain(m.Artist?.value);
       license = plain(m.LicenseShortName?.value);
       licenseUrl = m.LicenseUrl?.value || "";
-      if (category === 0) crop = crops[idx];
     }
     if (!fileCache.has(url))
       fileCache.set(url, Buffer.from(await (await get(url)).arrayBuffer()));
     const buf = fileCache.get(url),
       pipeline = sharp(buf);
-    if (crop) {
-      const scale = (await pipeline.metadata()).width / 850;
-      const [left, top, width, height] = crop.map((x) => Math.round(x * scale));
-      pipeline.extract({ left, top, width, height });
-    }
     await pipeline
       .resize({
         width: 420,
@@ -134,7 +122,7 @@ for (const [category, g] of groups.entries())
   }
 await writeFile(
   "GÖRSEL-KAYNAKLARI.md",
-  "# Görsel kaynakları\n\nFotoğraflar oyun için küçültülüp PNG biçimine dönüştürüldü. Manifest portreleri Bursa konser karesinden kırpıldı. Üye sırası [grup maddesindeki fotoğraf açıklamasına](https://tr.wikipedia.org/wiki/Manifest_(m%C3%BCzik_grubu)) dayanır. Oyun sırasında uygulanan görüntü işleme aşamaları türetilmiş gösterimlerdir. Her fotoğraf kendi kaynak lisansını korur.\n\n" +
+  "# Görsel kaynakları\n\nFotoğraflar oyun için küçültülüp PNG biçimine dönüştürüldü. Manifest portreleri proje sahibi tarafından sağlandı. Özgün yayıncı ve lisans bilgisi belirtilmedi. Oyun sırasında uygulanan görüntü işleme aşamaları türetilmiş gösterimlerdir. Her fotoğraf kendi kaynak lisansını korur.\n\n" +
     credits.join("\n") +
     "\n",
 );
