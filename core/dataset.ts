@@ -82,9 +82,7 @@ export function shuffle<T>(items: readonly T[]): T[] {
   return copy;
 }
 export function deck() {
-  const normal = questions.filter(q => groups[q.category].id !== "bonus");
-  const bonus = questions.filter(q => groups[q.category].id === "bonus");
-  return [...shuffle(normal), ...shuffle(bonus)].map((q) => ({
+  return shuffle(questions).map((q) => ({
     ...q,
     choices: shuffle([
       q.name,

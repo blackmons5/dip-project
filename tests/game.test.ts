@@ -11,14 +11,16 @@ import {
   reveal,
 } from "../core/dip";
 import { metrics } from "../core/metrics";
-test("26 normal ve 5 bonus soru, benzersiz dört seçenek ve ortak deste", () => {
+test("26 normal ve 5 bonus soru, benzersiz dört seçenek ve ortak deste", (t) => {
+  // A predictable shuffle moves a bonus card out of the final five.
+  t.mock.method(Math, "random", () => 0);
   const r = fresh("123456", "host", false);
   assert.deepEqual(
     [0, 1, 2, 3, 4].map((c) => questions.filter((q) => q.category === c).length),
     [6, 6, 8, 6, 5],
   );
-  assert.ok(r.deck.slice(0, 26).every(q => q.category !== 4));
-  assert.deepEqual(r.deck.slice(26).map(q => q.name).sort(), ["Shahram", "Zahra", "Aslı Bay", "Hilal", "Cafer Çalışkan"].sort());
+  assert.ok(r.deck.slice(0, 26).some(q => q.category === 4));
+  assert.deepEqual(r.deck.map(q => q.name).sort(), questions.map(q => q.name).sort());
   for (const q of r.deck) {
     assert.equal(new Set(q.choices).size, 4);
     assert.ok(q.choices.includes(q.name));
