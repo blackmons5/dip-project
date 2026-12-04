@@ -1,4 +1,5 @@
 "use client";
+import { useLanguage } from "@/components/Language";
 import { useState } from "react";
 import Link from "next/link";
 import { groups, questions } from "@/core/dataset";
@@ -39,6 +40,7 @@ const modes = [
   },
 ];
 export default function Home() {
+  const { t } = useLanguage();
   const router = useRouter(),
     [busy, setBusy] = useState(-1),
     [join, setJoin] = useState(false),
@@ -72,40 +74,41 @@ export default function Home() {
       <section className="hero">
         <div className="hero-copy">
           <div className="eyebrow">
-            <span className="livepixel" /> GÖRÜNTÜ TAHMİN OYUNU
+            <span className="livepixel" /> {t("GÖRÜNTÜ TAHMİN OYUNU")}
           </div>
           <h1>
-            Gizemli <em>Piksel</em>
+            {t("Gizemli")} <em>{t("Piksel")}</em>
           </h1>
           <p>
-            Görsel netleşmeden tahminini yap.
+            {t("Görsel netleşmeden tahminini yap.")}
             <br />
-            Ne kadar erken bilirsen o kadar çok puan!
+            {t("Ne kadar erken bilirsen o kadar çok puan!")}
           </p>
           <div className="pills">
             <span>
               <Layers3 />
-              {questions.length} soru
+              {questions.length} {t("soru")}
             </span>
             <span>
-              <ScanLine />5 aşama
+              <ScanLine />
+              {t("5 aşama")}
             </span>
             <span>
               <Clock3 />
-              30 sn / tur
+              {t("30 sn / tur")}
             </span>
           </div>
         </div>
         <div className="hero-art">
           <img
             src="/art/island.png"
-            alt="Mor piksel adanın üzerinde yüzen altın soru küpü"
+            alt={t("Mor piksel adanın üzerinde yüzen altın soru küpü")}
           />
         </div>
       </section>
       <section>
         <h2>
-          <Gamepad2 /> Oyun modları
+          <Gamepad2 /> {t("Oyun modları")}
         </h2>
         <div className="mode-grid">
           {modes.map(({ title, desc, action, Icon, style }, i) => (
@@ -113,8 +116,8 @@ export default function Home() {
               <div className="modeicon">
                 <Icon size={25} />
               </div>
-              <h3>{title}</h3>
-              <p>{desc}</p>
+              <h3>{t(title)}</h3>
+              <p>{t(desc)}</p>
               <button disabled={busy !== -1} onClick={() => create(i)}>
                 {i === 0 ? (
                   <Play size={14} fill="currentColor" />
@@ -123,31 +126,35 @@ export default function Home() {
                 ) : (
                   <DoorOpen size={15} />
                 )}{" "}
-                {busy === i ? "Açılıyor…" : action}
+                {busy === i ? t("Açılıyor…") : t(action)}
               </button>
             </article>
           ))}
         </div>
         <Link className="test-entry" href="/test">
-          <ScanLine size={20} /> Görsel test modu{" "}
-          <small>{questions.length} görsel · Süresiz</small>
+          <ScanLine size={20} /> {t("Görsel test modu")}{" "}
+          <small>
+            {questions.length} {t("görsel · Süresiz")}
+          </small>
         </Link>
-        {error && <p role="alert">{error}</p>}
+        {error && <p role="alert">{t(error)}</p>}
       </section>
       <section>
         <h2>
-          <LayoutGrid /> Kategoriler
+          <LayoutGrid /> {t("Kategoriler")}
         </h2>
         <div className="cat-grid">
-          {groups.map(({title: name, method, kind, names}) => (
+          {groups.map(({ title: name, method, kind, names }) => (
             <article className="cat" key={name}>
               <div className={"catpic " + kind}>
                 <img alt="" src={"/art/" + kind + ".png"} />
               </div>
               <div>
-                <h4>{name}</h4>
-                <p>{method}</p>
-                <small>{names.length} soru</small>
+                <h4>{t(name)}</h4>
+                <p>{t(method)}</p>
+                <small>
+                  {names.length} {t("soru")}
+                </small>
               </div>
             </article>
           ))}
@@ -165,14 +172,14 @@ export default function Home() {
             <button
               type="button"
               className="close"
-              aria-label="Kapat"
+              aria-label={t("Kapat")}
               onClick={() => setJoin(false)}
             >
               <X />
             </button>
-            <h2>Oyuna katıl</h2>
+            <h2>{t("Oyuna katıl")}</h2>
             <label>
-              6 haneli oyun PIN’i
+              {t("6 haneli oyun PIN’i")}
               <input
                 name="pin"
                 autoFocus
@@ -182,7 +189,7 @@ export default function Home() {
                 required
               />
             </label>
-            <button className="primary">Devam et</button>
+            <button className="primary">{t("Devam et")}</button>
           </form>
         </div>
       )}

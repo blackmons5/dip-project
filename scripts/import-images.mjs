@@ -129,7 +129,7 @@ for (const [category, g] of groups.entries())
   }
 await writeFile(
   "GÖRSEL-KAYNAKLARI.md",
-  "# Görsel kaynakları\n\nFotoğraflar oyun için küçültülüp PNG biçimine dönüştürüldü. Manifest portreleri proje sahibi tarafından sağlandı. Özgün yayıncı ve lisans bilgisi belirtilmedi. Oyun sırasında uygulanan görüntü işleme aşamaları türetilmiş gösterimlerdir. Her fotoğraf kendi kaynak lisansını korur.\n\n" +
+  "# Görsel kaynakları\n\nFotoğraflar oyun için küçültülüp PNG biçimine dönüştürüldü. Manifest portreleri proje sahibi tarafından sağlandı. Özgün yayıncı ve lisans bilgisi belirtilmedi. Oyun sırasında uygulanan görüntü işleme aşamaları türetilmiş gösterimlerdir. Her fotoğraf kendi kaynak lisansını korur. Pokémon fonu proje sahibi tarafından sağlandı ve altı Pokémon sorusunda kullanılıyor.\n\n" +
     credits.join("\n") +
     "\n",
 );

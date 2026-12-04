@@ -79,7 +79,7 @@ nav a {
   color: #c4b9d3;
 }
 body:has(.home) nav a:first-child,
-body:has(.lab) nav a:last-child,
+body:has(.lab) nav a[href="/lab"],
 nav a:hover {
   background: #34283f;
   color: #e4d4ff;
@@ -432,6 +432,8 @@ label {
   margin-bottom: 20px;
 }
 .stagebox img {
+  max-width: 100%;
+  object-fit: contain;
   height: 230px;
   image-rendering: pixelated;
 }
@@ -715,4 +717,61 @@ progress {
   height: clamp(210px, 40vh, 400px);
   max-width: 100%;
   object-fit: contain;
+}
+.language-menu {
+  align-self: center;
+  background: #30243b;
+  color: var(--ink);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 6px;
+  font-size: 14px;
+}
+@media (max-width: 420px) {
+  .bar {
+    height: auto;
+    flex-wrap: wrap;
+    padding: 8px 0;
+    gap: 4px;
+  }
+  .bar nav {
+    margin-left: auto;
+  }
+  .language-menu {
+    font-size: 12px;
+  }
+}
+.stage-comparison {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin: 14px 0;
+}
+.stage-comparison figcaption {
+  color: var(--lav);
+  font-weight: 700;
+}
+.stage-comparison .practice-image {
+  padding: 8px;
+  margin: 5px 0;
+}
+.stage-comparison img {
+  width: 100%;
+  height: clamp(125px, 28vw, 280px);
+}
+.stage-comparison .stage-tag {
+  display: none;
+}
+.stage-explanation {
+  padding: 14px 16px;
+  background: #30243b;
+  border-radius: 8px;
+  margin-top: 14px;
+}
+.stage-explanation strong {
+  color: var(--gold);
+}
+.stage-explanation p {
+  margin-top: 6px;
+  line-height: 1.55;
 }

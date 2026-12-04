@@ -61,3 +61,5 @@ npm start
 Çalışan yerel sunucuda `node scripts/sync-test.mjs` komutu iki oyuncunun katılımını, eşzamanlı yanıtları ve sonuçları uçtan uca sınar. Varsayılan hedef http://localhost:3000 adresidir.
 
 Kaynak kodu [blackmons5/dip-project](https://github.com/blackmons5/dip-project) deposundan klonlayabilirsiniz. Vercel üzerinde depoyu içe aktarın ve Next.js önayarını seçin. Üç Supabase değişkenini hedef Vercel ortamına ekleyin ve yeniden dağıtın. GitHub olmadan önizleme almak için proje kökünde `vercel deploy` çalıştırılabilir. Çok oyunculu odalar Vercel üzerinde Supabase gerektirir. Tek oyuncu (/tek-oyuncu), görsel test modu (/test) ve laboratuvar bağımsız çalışır. Test modunda her görselin beş aşaması elle seçilebilir. Tek oyuncu puanı sayfa yenilendiğinde sıfırlanır.
+
+Üst menüdeki dil seçimi arayüzü Türkçe veya İngilizce gösterir. Tercih tarayıcıda saklanır. Pokémon sorularında proje sahibinin sağladığı orijinal fon kullanılır. Eşikleme yalnızca karaktere uygulanır.

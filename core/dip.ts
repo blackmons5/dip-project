@@ -121,15 +121,20 @@ export function reveal(
   stage: number,
   seed: number,
 ) {
-  if (stage >= 4) return clone(im);
-  return processors[method](im, {
+  const params = revealParams(stage, seed);
+  return params ? processors[method](im, params) : clone(im);
+}
+
+export function revealParams(stage: number, seed: number): Params | null {
+  if (stage >= 4) return null;
+  return {
     ...defaults,
     sigma: [14, 9, 5, 2][stage],
     kernel: [43, 29, 17, 9][stage],
     threshold: [255, 180, 115, 65][stage],
     resolution: [5, 10, 18, 32][stage],
     salt: true,
-    noise: 255 * [0.97, 0.84, 0.60, 0.30][stage],
+    noise: 255 * [0.97, 0.84, 0.6, 0.3][stage],
     seed,
-  });
+  };
 }

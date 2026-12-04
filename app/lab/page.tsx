@@ -1,4 +1,5 @@
 "use client";
+import { useLanguage } from "@/components/Language";
 import { useEffect, useRef, useState } from "react";
 import Script from "next/script";
 import Link from "next/link";
@@ -48,6 +49,7 @@ function cvBlur(cv: Api, im: Raster, p: Params): Raster {
   }
 }
 export default function Lab() {
+  const { t } = useLanguage();
   const [cv, setCv] = useState<Api | null>(null),
     [method, setMethod] = useState<Method>("blur"),
     [p, setP] = useState(defaults),
@@ -101,7 +103,7 @@ export default function Lab() {
     step = 1,
   ) => (
     <label>
-      {label} · {p[key]}
+      {t(label)} · {p[key]}
       <input
         type="range"
         min={min}
@@ -123,14 +125,14 @@ export default function Lab() {
         }}
       />
       <Link className="back" href="/">
-        ‹ Oyun salonu
+        {t("‹ Oyun salonu")}
       </Link>
       <div className="panel">
-        <div className="eyebrow">DİJİTAL GÖRÜNTÜ İŞLEME</div>
-        <h1>Görüntü laboratuvarı</h1>
+        <div className="eyebrow">{t("DİJİTAL GÖRÜNTÜ İŞLEME")}</div>
+        <h1>{t("Görüntü laboratuvarı")}</h1>
         <div className="controls">
           <label>
-            Görsel yükle
+            {t("Görsel yükle")}
             <input
               type="file"
               accept="image/*"
@@ -141,20 +143,20 @@ export default function Lab() {
             />
           </label>
           <label>
-            Algoritma
+            {t("Algoritma")}
             <select
               value={method}
               onChange={(e) => setMethod(e.target.value as Method)}
             >
               {Object.entries(names).map(([k, n]) => (
                 <option key={k} value={k}>
-                  {n}
+                  {t(n)}
                 </option>
               ))}
             </select>
           </label>
         </div>
-        {err && <p role="alert">{err}</p>}
+        {err && <p role="alert">{t(err)}</p>}
         <div className="controls">
           {method === "blur" ? (
             <>
@@ -169,15 +171,15 @@ export default function Lab() {
             <>
               {slider("noise", "Gürültü yoğunluğu", 0, 255)}
               <label>
-                Gürültü türü
+                {t("Gürültü türü")}
                 <select
                   value={p.salt ? "salt" : "gauss"}
                   onChange={(e) =>
                     setP({ ...p, salt: e.target.value === "salt" })
                   }
                 >
-                  <option value="gauss">Gauss</option>
-                  <option value="salt">Tuz ve biber</option>
+                  <option value="gauss">{t("Gauss")}</option>
+                  <option value="salt">{t("Tuz ve biber")}</option>
                 </select>
               </label>
             </>
@@ -185,16 +187,16 @@ export default function Lab() {
         </div>
         <div className="compare">
           <figure>
-            <figcaption>Orijinal</figcaption>
+            <figcaption>{t("Orijinal")}</figcaption>
             <canvas ref={original} />
           </figure>
           <figure>
-            <figcaption>İşlenmiş</figcaption>
+            <figcaption>{t("İşlenmiş")}</figcaption>
             <canvas ref={processed} />
           </figure>
         </div>
-        <h3>{names[method]}</h3>
-        <p>{theory[method]}</p>
+        <h3>{t(names[method])}</h3>
+        <p>{t(theory[method])}</p>
         {score && (
           <>
             <div className="metrics">
@@ -214,12 +216,14 @@ export default function Lab() {
                 </div>
               ))}
             </div>
-            <h3>Parlaklık histogramı</h3>
-            <p>Mor · orijinal　 Yeşil · işlenmiş</p>
+            <h3>{t("Parlaklık histogramı")}</h3>
+            <p>{t("Mor · orijinal　 Yeşil · işlenmiş")}</p>
             <div
               className="hist"
               role="img"
-              aria-label="32 parlaklık aralığında orijinal ve işlenmiş piksel dağılımı"
+              aria-label={t(
+                "32 parlaklık aralığında orijinal ve işlenmiş piksel dağılımı",
+              )}
             >
               {score.hist[0].map((n, i) => {
                 const max = Math.max(1, ...score.hist.flat()),

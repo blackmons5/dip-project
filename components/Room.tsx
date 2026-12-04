@@ -1,4 +1,5 @@
 "use client";
+import { useLanguage } from "@/components/Language";
 import { useEffect, useState, useCallback, useRef } from "react";
 import type { snapshot } from "@/core/game";
 import { createClient } from "@supabase/supabase-js";
@@ -6,6 +7,7 @@ import QRCode from "qrcode";
 import Link from "next/link";
 type View = ReturnType<typeof snapshot>;
 export default function Room({ pin }: { pin: string }) {
+  const { t } = useLanguage();
   const [s, set] = useState<View | null>(null),
     [err, error] = useState(""),
     [join, joining] = useState(false),
@@ -94,9 +96,9 @@ export default function Room({ pin }: { pin: string }) {
   return (
     <main className="work">
       <Link href="/" className="back">
-        ‹ Oyun salonu
+        {t("‹ Oyun salonu")}
       </Link>
-      {err && <p role="alert">{err}</p>}
+      {err && <p role="alert">{t(err)}</p>}
       {!s ? (
         join ? (
           <form
@@ -106,34 +108,38 @@ export default function Room({ pin }: { pin: string }) {
               send("join", { name: new FormData(e.currentTarget).get("name") });
             }}
           >
-            <div className="eyebrow">ODA {pin}</div>
-            <h1>Oyuna katıl</h1>
+            <div className="eyebrow">
+              {t("ODA")} {pin}
+            </div>
+            <h1>{t("Oyuna katıl")}</h1>
             <label>
-              Takma ad
+              {t("Takma ad")}
               <input name="name" autoFocus maxLength={24} required />
             </label>
             <button className="primary" disabled={busy}>
-              Katıl
+              {t("Katıl")}
             </button>
           </form>
         ) : (
-          <p>Oda yükleniyor…</p>
+          <p>{t("Oda yükleniyor…")}</p>
         )
       ) : s.status === "lobby" ? (
         <section className="panel">
-          <div className="eyebrow">OYUN LOBİSİ</div>
+          <div className="eyebrow">{t("OYUN LOBİSİ")}</div>
           <h1>
-            Oyun PIN’i <em>{pin}</em>
+            {t("Oyun PIN’i")} <em>{pin}</em>
           </h1>
           <div className="lobby">
-            {qr && <img width="216" alt="Katılım QR kodu" src={qr} />}
+            {qr && <img width="216" alt={t("Katılım QR kodu")} src={qr} />}
             <div>
-              <h2>Katılımcılar ({s.ranking.length})</h2>
+              <h2>
+                {t("Katılımcılar")} ({s.ranking.length})
+              </h2>
               {s.ranking.map((p) => (
                 <p key={p.name}>{p.name}</p>
               ))}
               {!s.ranking.length && (
-                <p>Katılımcılar PIN veya QR koduyla katılabilir.</p>
+                <p>{t("Katılımcılar PIN veya QR koduyla katılabilir.")}</p>
               )}
               {s.host ? (
                 <button
@@ -141,45 +147,51 @@ export default function Room({ pin }: { pin: string }) {
                   className="primary"
                   onClick={() => send("next")}
                 >
-                  Oyunu başlat
+                  {t("Oyunu başlat")}
                 </button>
               ) : (
-                <p>Oyun sahibinin başlatması bekleniyor.</p>
+                <p>{t("Oyun sahibinin başlatması bekleniyor.")}</p>
               )}
             </div>
           </div>
         </section>
       ) : s.status === "final" ? (
         <section className="panel">
-          <div className="eyebrow">{s.total} / {s.total} TUR TAMAMLANDI</div>
-          <h1>Final podyumu</h1>
+          <div className="eyebrow">
+            {s.total} / {s.total} {t("TUR TAMAMLANDI")}
+          </div>
+          <h1>{t("Final podyumu")}</h1>
           <div className="podium">
             {s.ranking.slice(0, 3).map((p, i) => (
               <div key={p.name}>
                 <strong>
                   {["🥇", "🥈", "🥉"][i]} {p.name}
                 </strong>
-                <p>{p.score} puan</p>
+                <p>
+                  {p.score} {t("puan")}
+                </p>
               </div>
             ))}
           </div>
           <Ranking list={s.ranking} />
           <Link className="primary" href="/">
-            Oyun salonuna dön
+            {t("Oyun salonuna dön")}
           </Link>
         </section>
       ) : (
         <section className="panel round">
           <div className="spread">
-            <span className="eyebrow">SORU {s.idx + 1} / {s.total}</span>
-            <b>{s.me ? s.me.score + " puan" : "Oyun sahibi"}</b>
+            <span className="eyebrow">
+              {t("SORU")} {s.idx + 1} / {s.total}
+            </span>
+            <b>{s.me ? s.me.score + " " + t("puan") : t("Oyun sahibi")}</b>
           </div>
           <h1>
-            {s.category} <em>· {s.method}</em>
+            {t(s.category)} <em>· {t(s.method)}</em>
           </h1>
           <div className="stagebox">
             <img
-              alt="Gizemli görsel"
+              alt={t("Gizemli görsel")}
               src={
                 "/api/image?pin=" +
                 pin +
@@ -191,8 +203,8 @@ export default function Room({ pin }: { pin: string }) {
             />
             <div className="stage-tag">
               {s.status === "result"
-                ? "Orijinal görsel"
-                : "Aşama " + (stage + 1) + " / 5"}
+                ? t("Orijinal görsel")
+                : t("Aşama") + " " + (stage + 1) + " / 5"}
             </div>
           </div>
           {s.status === "round" ? (
@@ -200,10 +212,12 @@ export default function Room({ pin }: { pin: string }) {
               <div className="spread">
                 <b>
                   {s.me?.answer !== undefined
-                    ? "Yanıtın kaydedildi"
-                    : "Görselde kim var?"}
+                    ? t("Yanıtın kaydedildi")
+                    : t("Görselde kim var?")}
                 </b>
-                <b>{sec} sn</b>
+                <b>
+                  {sec} {t("sn")}
+                </b>
               </div>
               <progress max={30} value={sec} />
               <div className="answers">
@@ -223,8 +237,14 @@ export default function Room({ pin }: { pin: string }) {
             </>
           ) : (
             <>
-              <h2>Doğru cevap · {s.correct}</h2>
-              {s.me && <p>Bu tur +{s.me.earned || 0} puan</p>}
+              <h2>
+                {t("Doğru cevap ·")} {s.correct}
+              </h2>
+              {s.me && (
+                <p>
+                  {t("Bu tur")} +{s.me.earned || 0} {t("puan")}
+                </p>
+              )}
               <Ranking list={s.ranking} />
               {s.host ? (
                 <button
@@ -232,10 +252,12 @@ export default function Room({ pin }: { pin: string }) {
                   disabled={busy}
                   onClick={() => send("next")}
                 >
-                  {s.idx + 1 === s.total ? "Podyumu göster" : "Sonraki soru"}
+                  {s.idx + 1 === s.total
+                    ? t("Podyumu göster")
+                    : t("Sonraki soru")}
                 </button>
               ) : (
-                <p>Oyun sahibinin ilerletmesi bekleniyor.</p>
+                <p>{t("Oyun sahibinin ilerletmesi bekleniyor.")}</p>
               )}
             </>
           )}
@@ -245,9 +267,10 @@ export default function Room({ pin }: { pin: string }) {
   );
 }
 function Ranking({ list }: { list: View["ranking"] }) {
+  const { t } = useLanguage();
   return (
     <div className="ranking">
-      <h3>Puan tablosu</h3>
+      <h3>{t("Puan tablosu")}</h3>
       {list.map((p, i) => (
         <div className="spread" key={p.name}>
           <span>

@@ -1,4 +1,5 @@
 "use client";
+import { useLanguage } from "@/components/Language";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { deck, groups } from "@/core/dataset";
@@ -6,6 +7,7 @@ import { ROUND_MS, points, stageAt } from "@/core/game";
 import { StageImage } from "@/components/StageImage";
 type Question = ReturnType<typeof deck>[number];
 export default function Solo() {
+  const { t, locale } = useLanguage();
   const [game, setGame] = useState<Question[]>([]),
     [index, setIndex] = useState(0),
     [score, setScore] = useState(0);
@@ -20,21 +22,25 @@ export default function Solo() {
   return (
     <main className="work">
       <Link className="back" href="/">
-        ‹ Oyun salonu
+        {t("‹ Oyun salonu")}
       </Link>
       <section className="round panel">
         <div className="spread">
-          <span className="eyebrow">TEK OYUNCU</span>
-          <Link href="/test">Görselleri incele</Link>
+          <span className="eyebrow">{t("TEK OYUNCU")}</span>
+          <Link href="/test">{t("Görselleri incele")}</Link>
         </div>
         {!game.length ? (
-          <p>Oyun hazırlanıyor…</p>
+          <p>{t("Oyun hazırlanıyor…")}</p>
         ) : index === game.length ? (
           <>
-            <h1>Oyun tamamlandı</h1>
-            <p>{game.length} soruda {score} puan topladın.</p>
+            <h1>{t("Oyun tamamlandı")}</h1>
+            <p>
+              {locale === "en"
+                ? `You scored ${score} points in ${game.length} questions.`
+                : `${game.length} soruda ${score} puan topladın.`}
+            </p>
             <button className="primary" onClick={restart}>
-              Tekrar oyna
+              {t("Tekrar oyna")}
             </button>
           </>
         ) : (
@@ -67,6 +73,7 @@ function SoloRound({
   onScore: (n: number) => void;
   next: () => void;
 }) {
+  const { t } = useLanguage();
   const [start, setStart] = useState<number | null>(null),
     [now, setNow] = useState(0),
     [answer, setAnswer] = useState<{ choice: string; earned: number } | null>(
@@ -91,15 +98,19 @@ function SoloRound({
   }
   return (
     <>
-      <h1>{groups[q.category].title}</h1>
+      <h1>{t(groups[q.category].title)}</h1>
       <div className="spread">
-        <b>Soru {index + 1} / {total}</b>
-        <b>{score} puan</b>
+        <b>
+          {t("Soru")} {index + 1} / {total}
+        </b>
+        <b>
+          {score} {t("puan")}
+        </b>
       </div>
       <StageImage
         question={q}
         stage={finished ? 4 : stage}
-        alt={finished ? q.name : "Tahmin edilecek görsel"}
+        alt={finished ? q.name : t("Tahmin edilecek görsel")}
         onLoad={() => {
           if (start === null) {
             const t = Date.now();
@@ -112,23 +123,25 @@ function SoloRound({
         <div aria-live="polite">
           <h2>
             {!answer
-              ? "Süre doldu"
+              ? t("Süre doldu")
               : answer.earned
-                ? "Doğru tahmin!"
-                : "Yanlış tahmin"}
+                ? t("Doğru tahmin!")
+                : t("Yanlış tahmin")}
           </h2>
           <p>
-            Doğru cevap · {q.name}　+{answer?.earned ?? 0} puan
+            {t("Doğru cevap ·")} {q.name}　+{answer?.earned ?? 0} {t("puan")}
           </p>
           <button className="primary" onClick={next}>
-            {index + 1 === total ? "Sonucu gör" : "Sonraki soru"}
+            {index + 1 === total ? t("Sonucu gör") : t("Sonraki soru")}
           </button>
         </div>
       ) : (
         <>
           <div className="spread">
-            <b>Görselde kim var?</b>
-            <b>{Math.ceil((ROUND_MS - elapsed) / 1000)} sn</b>
+            <b>{t("Görselde kim var?")}</b>
+            <b>
+              {Math.ceil((ROUND_MS - elapsed) / 1000)} {t("sn")}
+            </b>
           </div>
           <progress max={ROUND_MS} value={ROUND_MS - elapsed} />
           <div className="answers">
