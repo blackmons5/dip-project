@@ -151,7 +151,7 @@ export default function Room({ pin }: { pin: string }) {
         </section>
       ) : s.status === "final" ? (
         <section className="panel">
-          <div className="eyebrow">25 / 25 TUR TAMAMLANDI</div>
+          <div className="eyebrow">{s.total} / {s.total} TUR TAMAMLANDI</div>
           <h1>Final podyumu</h1>
           <div className="podium">
             {s.ranking.slice(0, 3).map((p, i) => (
@@ -171,7 +171,7 @@ export default function Room({ pin }: { pin: string }) {
       ) : (
         <section className="panel round">
           <div className="spread">
-            <span className="eyebrow">SORU {s.idx + 1} / 25</span>
+            <span className="eyebrow">SORU {s.idx + 1} / {s.total}</span>
             <b>{s.me ? s.me.score + " puan" : "Oyun sahibi"}</b>
           </div>
           <h1>
@@ -232,7 +232,7 @@ export default function Room({ pin }: { pin: string }) {
                   disabled={busy}
                   onClick={() => send("next")}
                 >
-                  {s.idx === 24 ? "Podyumu göster" : "Sonraki soru"}
+                  {s.idx + 1 === s.total ? "Podyumu göster" : "Sonraki soru"}
                 </button>
               ) : (
                 <p>Oyun sahibinin ilerletmesi bekleniyor.</p>

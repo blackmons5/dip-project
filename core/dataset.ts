@@ -33,10 +33,11 @@ export const groups = [
       "Lionel Messi",
       "Cristiano Ronaldo",
       "Kylian Mbappé",
-      "Erling Haaland",
+      "Mason Greenwood",
       "Mohamed Salah",
       "Arda Güler",
-      "Vinícius Júnior",
+      "Victor Osimhen",
+      "Dušan Vlahović",
     ],
   },
   {

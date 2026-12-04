@@ -1,6 +1,6 @@
 # Piksel Arena
 
-Üniversite düzeyinde dijital görüntü işleme dersi için Türkçe, 25 soruluk bir tahmin oyunu. Next.js App Router, TypeScript, Tailwind CSS ve OpenCV.js kullanır. Oyun sunucusu Next.js API yollarında çalışır.
+Üniversite düzeyinde dijital görüntü işleme dersi için Türkçe, 26 soruluk bir tahmin oyunu. Next.js App Router, TypeScript, Tailwind CSS ve OpenCV.js kullanır. Oyun sunucusu Next.js API yollarında çalışır.
 
 ## Yerel kurulum
 
@@ -23,13 +23,13 @@ Supabase ayarlanmamışsa odalar yerel Node.js işleminin belleğinde tutulur ve
 
 ## Tur ve senkronizasyon
 
-Dört kategori 6 Manifest üyesi, 6 Pokémon, 7 futbolcu ve 6 film yıldızı içerir. Sunucu oda kurulurken soru ve seçenek sıralarını Fisher–Yates ile karıştırır. Bir tur 30 saniyedir. Her 6 saniyede yeni aşama açılır. Doğru tahmin 1000, 800, 600, 400 veya 200 puan getirir. Yanlış veya süresi geçmiş yanıt puan getirmez. Tüm oyuncular yanıt verdiğinde sonuç erken açılır.
+Dört kategori 6 Manifest üyesi, 6 Pokémon, 8 futbolcu ve 6 film yıldızı içerir. Sunucu oda kurulurken soru ve seçenek sıralarını Fisher–Yates ile karıştırır. Bir tur 30 saniyedir. Her 6 saniyede yeni aşama açılır. Doğru tahmin 1000, 800, 600, 400 veya 200 puan getirir. Yanlış veya süresi geçmiş yanıt puan getirmez. Tüm oyuncular yanıt verdiğinde sonuç erken açılır.
 
-İstemci saat farkını sunucunun gönderdiği zamanla düzeltir. Sunucu her yanıtta süreyi ve aşamayı tekrar hesaplar. Sürüm denetimli güncelleme eşzamanlı yanıtların birbirini ezmesini engeller. Oyun sahibi sonuçtan sonraki tura ilerler. 25. sorudan sonra podyum gösterilir. Geçici katılımcı kimliği odaya özel HttpOnly çerezindedir. Sayfa yenilendiğinde korunur. Lobi listesi odaya katılanları gösterir.
+İstemci saat farkını sunucunun gönderdiği zamanla düzeltir. Sunucu her yanıtta süreyi ve aşamayı tekrar hesaplar. Sürüm denetimli güncelleme eşzamanlı yanıtların birbirini ezmesini engeller. Oyun sahibi sonuçtan sonraki tura ilerler. 26. sorudan sonra podyum gösterilir. Geçici katılımcı kimliği odaya özel HttpOnly çerezindedir. Sayfa yenilendiğinde korunur. Lobi listesi odaya katılanları gösterir.
 
 ## Görseller ve algoritmalar
 
-`core/dataset.ts` içindeki soru tanımlarına karşılık gelen PNG dosyaları `assets/` klasöründedir. Soru bankası altı ayrı Manifest portresi, altı resmî Pokémon çizimi, yedi futbolcu ve altı film yıldızı fotoğrafı içerir. Dosya bazında atıf ve lisanslar [görsel kaynakçasında](./GÖRSEL-KAYNAKLARI.md) bulunur. Görselleri değiştirmek için aynı dosya adlarını kullanın veya tanımları güncelleyin. Pokémon PNG’lerinde şeffaf arka plan kullanın. Nihai görselleri makul çözünürlükte hazırlayın. Sunucu güncel aşamayı kendi belirler ve yalnızca o aşamanın PNG çıktısını sunar. Orijinaller herkese açık klasörün dışındadır.
+`core/dataset.ts` içindeki soru tanımlarına karşılık gelen PNG dosyaları `assets/` klasöründedir. Soru bankası altı ayrı Manifest portresi, altı resmî Pokémon çizimi, sekiz futbolcu ve altı film yıldızı fotoğrafı içerir. Dosya bazında atıf ve lisanslar [görsel kaynakçasında](./GÖRSEL-KAYNAKLARI.md) bulunur. Görselleri değiştirmek için aynı dosya adlarını kullanın veya tanımları güncelleyin. Pokémon PNG’lerinde şeffaf arka plan kullanın. Nihai görselleri makul çözünürlükte hazırlayın. Sunucu güncel aşamayı kendi belirler ve yalnızca o aşamanın PNG çıktısını sunar. Orijinaller herkese açık klasörün dışındadır.
 
 - **Gauss bulanıklaştırma** iki eksende normalize edilmiş Gauss çekirdeği uygular. Sigma ve tek sayılı çekirdek boyutu birlikte azaltılır. Laboratuvar OpenCV.js GaussianBlur kullanır.
 - **Eşikleme** alfa maskesini korur ve ağırlıklı gri ton değerini eşikle karşılaştırır. Başlangıç eşiği 255 siyah silüet verir. Düşen eşik iç ayrıntıları ortaya çıkarır.

@@ -11,11 +11,11 @@ import {
   reveal,
 } from "../core/dip";
 import { metrics } from "../core/metrics";
-test("25 soru, benzersiz dört seçenek ve ortak deste", () => {
+test("26 soru, benzersiz dört seçenek ve ortak deste", () => {
   const r = fresh("123456", "host", false);
   assert.deepEqual(
     [0, 1, 2, 3].map((c) => questions.filter((q) => q.category === c).length),
-    [6, 6, 7, 6],
+    [6, 6, 8, 6],
   );
   for (const q of r.deck) {
     assert.equal(new Set(q.choices).size, 4);
@@ -37,9 +37,9 @@ test("25 soru, benzersiz dört seçenek ve ortak deste", () => {
   assert.throws(() => act(r, "b", "answer", 0, correct, "", 31000));
   assert.equal(stageAt(1000, 30999), 4);
 });
-test("25 tur ve final", () => {
+test("26 tur ve final", () => {
   const r = fresh("123456", "host", true);
-  for (let i = 0; i < 25; i++) {
+  for (let i = 0; i < 26; i++) {
     act(r, "host", "answer", i, 0, "", r.start + 100);
     act(r, "host", "next", i, 0, "", r.start + 200);
   }

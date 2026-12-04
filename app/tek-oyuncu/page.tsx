@@ -32,7 +32,7 @@ export default function Solo() {
         ) : index === game.length ? (
           <>
             <h1>Oyun tamamlandı</h1>
-            <p>25 soruda {score} puan topladın.</p>
+            <p>{game.length} soruda {score} puan topladın.</p>
             <button className="primary" onClick={restart}>
               Tekrar oyna
             </button>
@@ -42,6 +42,7 @@ export default function Solo() {
             key={index}
             question={game[index]}
             index={index}
+            total={game.length}
             score={score}
             onScore={(n) => setScore((s) => s + n)}
             next={() => setIndex((i) => i + 1)}
@@ -54,12 +55,14 @@ export default function Solo() {
 function SoloRound({
   question: q,
   index,
+  total,
   score,
   onScore,
   next,
 }: {
   question: Question;
   index: number;
+  total: number;
   score: number;
   onScore: (n: number) => void;
   next: () => void;
@@ -90,7 +93,7 @@ function SoloRound({
     <>
       <h1>{groups[q.category].title}</h1>
       <div className="spread">
-        <b>Soru {index + 1} / 25</b>
+        <b>Soru {index + 1} / {total}</b>
         <b>{score} puan</b>
       </div>
       <StageImage
@@ -118,7 +121,7 @@ function SoloRound({
             Doğru cevap · {q.name}　+{answer?.earned ?? 0} puan
           </p>
           <button className="primary" onClick={next}>
-            {index === 24 ? "Sonucu gör" : "Sonraki soru"}
+            {index + 1 === total ? "Sonucu gör" : "Sonraki soru"}
           </button>
         </div>
       ) : (

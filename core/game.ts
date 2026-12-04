@@ -91,7 +91,7 @@ export function act(
     !Object.keys(r.players).length
   )
     throw Error("Oyun ilerletilemiyor.");
-  if (state === "result" && r.idx === 24) {
+  if (state === "result" && r.idx + 1 === r.deck.length) {
     r.status = "final";
     return;
   }
@@ -116,6 +116,7 @@ export function snapshot(r: Room, token: string, now: number) {
     solo: r.solo,
     status,
     idx: r.idx,
+    total: r.deck.length,
     start: r.start,
     now,
     category: g.title,

@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
 import Link from "next/link";
+import { groups, questions } from "@/core/dataset";
 import { useRouter } from "next/navigation";
 import {
   Gamepad2,
@@ -36,12 +37,6 @@ const modes = [
     Icon: DoorOpen,
     style: "peach",
   },
-];
-const cats = [
-  ["Manifest", "Gauss bulanıklaştırma", "blur", 6],
-  ["Pokémon", "Eşikleme", "threshold", 6],
-  ["Futbolcular", "Pikselleştirme", "pixel", 7],
-  ["Film yıldızları", "Tuz-biber gürültüsü", "noise", 6],
 ];
 export default function Home() {
   const router = useRouter(),
@@ -90,7 +85,7 @@ export default function Home() {
           <div className="pills">
             <span>
               <Layers3 />
-              25 soru
+              {questions.length} soru
             </span>
             <span>
               <ScanLine />5 aşama
@@ -135,7 +130,7 @@ export default function Home() {
         </div>
         <Link className="test-entry" href="/test">
           <ScanLine size={20} /> Görsel test modu{" "}
-          <small>25 görsel · Süresiz</small>
+          <small>{questions.length} görsel · Süresiz</small>
         </Link>
         {error && <p role="alert">{error}</p>}
       </section>
@@ -144,7 +139,7 @@ export default function Home() {
           <LayoutGrid /> Kategoriler
         </h2>
         <div className="cat-grid">
-          {cats.map(([name, method, kind, num]) => (
+          {groups.map(({title: name, method, kind, names}) => (
             <article className="cat" key={name}>
               <div className={"catpic " + kind}>
                 <img alt="" src={"/art/" + kind + ".png"} />
@@ -152,7 +147,7 @@ export default function Home() {
               <div>
                 <h4>{name}</h4>
                 <p>{method}</p>
-                <small>{num} soru</small>
+                <small>{names.length} soru</small>
               </div>
             </article>
           ))}
