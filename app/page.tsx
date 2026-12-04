@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
   Gamepad2,
@@ -48,6 +49,10 @@ export default function Home() {
     [join, setJoin] = useState(false),
     [error, setError] = useState("");
   async function create(i: number) {
+    if (i === 0) {
+      router.push("/tek-oyuncu");
+      return;
+    }
     if (i === 2) {
       setJoin(true);
       return;
@@ -57,7 +62,7 @@ export default function Home() {
     try {
       const res = await fetch("/api/game", {
           method: "POST",
-          body: JSON.stringify({ op: "create", solo: i === 0 }),
+          body: JSON.stringify({ op: "create", solo: false }),
         }),
         r = await res.json();
       if (!res.ok) throw Error(r.error);
@@ -128,6 +133,10 @@ export default function Home() {
             </article>
           ))}
         </div>
+        <Link className="test-entry" href="/test">
+          <ScanLine size={20} /> Görsel test modu{" "}
+          <small>25 görsel · Süresiz</small>
+        </Link>
         {error && <p role="alert">{error}</p>}
       </section>
       <section>

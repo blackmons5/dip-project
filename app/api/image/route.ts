@@ -1,9 +1,8 @@
 import { NextRequest } from "next/server";
-import sharp from "sharp";
+import { renderStage } from "@/server/render-stage";
 import { read } from "@/server/store";
 import { snapshot, stageAt } from "@/core/game";
-import { groups } from "@/core/dataset";
-import { reveal } from "@/core/dip";
+
 const cache = new Map<string, Buffer>();
 export async function GET(req: NextRequest) {
   try {
@@ -21,25 +20,7 @@ export async function GET(req: NextRequest) {
       key = q.asset + ":" + stage;
     let png = cache.get(key);
     if (!png) {
-      const { data, info } = await sharp(q.asset)
-        .ensureAlpha()
-        .raw()
-        .toBuffer({ resolveWithObject: true });
-      const out = reveal(
-        {
-          width: info.width,
-          height: info.height,
-          data: new Uint8ClampedArray(data),
-        },
-        groups[q.category].kind,
-        stage,
-        q.index + 47,
-      );
-      png = await sharp(Buffer.from(out.data), {
-        raw: { width: info.width, height: info.height, channels: 4 },
-      })
-        .png()
-        .toBuffer();
+      png = await renderStage(q, stage);
       cache.set(key, png);
     }
     return new Response(new Uint8Array(png), {

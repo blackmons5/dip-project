@@ -676,3 +676,43 @@ progress {
     font-size: 22px;
   }
 }
+.test-entry,
+.practice-stages button {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 14px;
+  background: #30243b;
+  color: var(--ink);
+}
+.test-entry {
+  margin-top: 14px;
+  font-weight: 700;
+}
+.test-entry small,
+.technique {
+  color: var(--muted);
+  font-weight: 400;
+  font-size: 14px;
+}
+.practice-stages,
+.practice-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.practice-stages button[aria-pressed="true"] {
+  background: var(--lav);
+  color: #241c2c;
+}
+.practice-image {
+  margin: 14px 0;
+}
+.practice-image img {
+  image-rendering: auto;
+  height: clamp(210px, 40vh, 400px);
+  max-width: 100%;
+  object-fit: contain;
+}
