@@ -22,7 +22,7 @@ export const groups = [
       "Charmander",
       "Squirtle",
       "Jigglypuff",
-      "Eevee",
+      "Mewtwo",
     ],
   },
   {
