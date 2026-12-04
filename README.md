@@ -29,7 +29,7 @@ Dört kategori 6 Manifest üyesi, 6 Pokémon, 7 futbolcu ve 6 film yıldızı i�
 
 ## Görseller ve algoritmalar
 
-`core/dataset.ts` içindeki soru tanımlarına karşılık gelen PNG dosyaları `assets/` klasöründedir. Birlikte verilen piksel çizimleri temsili yer tutuculardır. Nihai veri setinizi aynı dosya adlarıyla ekleyin veya tanımları güncelleyin. Pokémon PNG’lerinde şeffaf arka plan kullanın. Nihai görselleri makul çözünürlükte hazırlayın. Sunucu güncel aşamayı kendi belirler ve yalnızca o aşamanın PNG çıktısını sunar. Orijinaller herkese açık klasörün dışındadır.
+`core/dataset.ts` içindeki soru tanımlarına karşılık gelen PNG dosyaları `assets/` klasöründedir. Soru bankası altı ayrı Manifest portresi, altı resmî Pokémon çizimi, yedi futbolcu ve altı film yıldızı fotoğrafı içerir. Dosya bazında atıf ve lisanslar [görsel kaynakçasında](./GÖRSEL-KAYNAKLARI.md) bulunur. Görselleri değiştirmek için aynı dosya adlarını kullanın veya tanımları güncelleyin. Pokémon PNG’lerinde şeffaf arka plan kullanın. Nihai görselleri makul çözünürlükte hazırlayın. Sunucu güncel aşamayı kendi belirler ve yalnızca o aşamanın PNG çıktısını sunar. Orijinaller herkese açık klasörün dışındadır.
 
 - **Gauss bulanıklaştırma** iki eksende normalize edilmiş Gauss çekirdeği uygular. Sigma ve tek sayılı çekirdek boyutu birlikte azaltılır. Laboratuvar OpenCV.js GaussianBlur kullanır.
 - **Eşikleme** alfa maskesini korur ve ağırlıklı gri ton değerini eşikle karşılaştırır. Başlangıç eşiği 255 siyah silüet verir. Düşen eşik iç ayrıntıları ortaya çıkarır.
@@ -48,7 +48,7 @@ Her aşama özgün görüntüden hesaplanır. Beşinci aşamada orijinal görün
 | app/api                      | Oyun komutları ve aşama görüntüsü                      |
 | components/Room.tsx          | Lobi, oyuncu, oyun sahibi ve sonuç ekranları           |
 | app/lab                      | Etkileşimli laboratuvar                                |
-| scripts/art.mjs              | Yer tutucuları yeniden üretme                          |
+| scripts/art.mjs              | Oyun salonunun piksel çizimleri                        |
 
 ## Test, GitHub ve Vercel
 
@@ -61,4 +61,3 @@ npm start
 Çalışan yerel sunucuda `node scripts/sync-test.mjs` komutu iki oyuncunun katılımını, eşzamanlı yanıtları ve sonuçları uçtan uca sınar. Varsayılan hedef http://localhost:3000 adresidir.
 
 Kaynak kodu [blackmons5/dip-project](https://github.com/blackmons5/dip-project) deposundan klonlayabilirsiniz. Vercel üzerinde depoyu içe aktarın ve Next.js önayarını seçin. Üç Supabase değişkenini hedef Vercel ortamına ekleyin ve yeniden dağıtın. GitHub olmadan önizleme almak için proje kökünde `vercel deploy` çalıştırılabilir. Vercel sunucu örnekleri belleği paylaşmadığı için dağıtılan oyunda oturum açmak Supabase gerektirir. Ana sayfa ve laboratuvar bağımsız çalışır.
-
