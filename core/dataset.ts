@@ -41,7 +41,7 @@ export const groups = [
   },
   {
     title: "Film yıldızları",
-    method: "Gürültü",
+    method: "Tuz-biber gürültüsü",
     kind: "noise",
     names: [
       "Zendaya",

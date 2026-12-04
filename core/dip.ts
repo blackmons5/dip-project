@@ -128,7 +128,8 @@ export function reveal(
     kernel: [43, 29, 17, 9][stage],
     threshold: [255, 180, 115, 65][stage],
     resolution: [5, 10, 18, 32][stage],
-    noise: [150, 95, 55, 25][stage],
+    salt: true,
+    noise: 255 * [0.97, 0.84, 0.60, 0.30][stage],
     seed,
   });
 }

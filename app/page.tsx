@@ -41,7 +41,7 @@ const cats = [
   ["Manifest", "Gauss bulanıklaştırma", "blur", 6],
   ["Pokémon", "Eşikleme", "threshold", 6],
   ["Futbolcular", "Pikselleştirme", "pixel", 7],
-  ["Film yıldızları", "Gürültü", "noise", 6],
+  ["Film yıldızları", "Tuz-biber gürültüsü", "noise", 6],
 ];
 export default function Home() {
   const router = useRouter(),

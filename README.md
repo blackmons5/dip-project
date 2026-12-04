@@ -34,7 +34,7 @@ Dört kategori 6 Manifest üyesi, 6 Pokémon, 7 futbolcu ve 6 film yıldızı i�
 - **Gauss bulanıklaştırma** iki eksende normalize edilmiş Gauss çekirdeği uygular. Sigma ve tek sayılı çekirdek boyutu birlikte azaltılır. Laboratuvar OpenCV.js GaussianBlur kullanır.
 - **Eşikleme** alfa maskesini korur ve ağırlıklı gri ton değerini eşikle karşılaştırır. Başlangıç eşiği 255 siyah silüet verir. Düşen eşik iç ayrıntıları ortaya çıkarır.
 - **Pikselleştirme** görüntüyü en-boy oranını koruyarak alan ağırlıklı ortalamayla küçültür, sonra en yakın komşuyla büyütür.
-- **Gürültü** sabit tohumlu örnekler ve Box–Muller dönüşümüyle Gauss gürültüsü üretir. Tuz-biber seçeneği olasılıksal olarak siyah ve beyaz piksel üretir. Uint8ClampedArray sonuçları 0–255 aralığına sınırlar.
+- **Film yıldızlarında tuz-biber gürültüsü** ilk dört aşamada pikselleri sırasıyla %97, %84, %60 ve %30 olasılıkla siyaha veya beyaza çevirir. Sabit tohum sayesinde aşamalar ilerledikçe aynı desen seyrelir. Beşinci aşama orijinal portredir. Laboratuvarda ayrıca Box–Muller dönüşümüyle Gauss gürültüsü denenebilir.
 
 Her aşama özgün görüntüden hesaplanır. Beşinci aşamada orijinal görüntü gösterilir. `/lab` yüklenen görselleri tarayıcıda işler. Karşılaştırmalar en uzun kenarı 400 piksel olan çalışma görüntüsü üzerinde yapılır. Histogram 32 parlaklık aralığı, MSE üç RGB kanalının ortalama kare hatası, PSNR ise 10 log₁₀(255²/MSE) kullanır. SSIM tüm görüntü üzerinde parlaklık ortalamaları, varyans ve kovaryansla hesaplanır. Tam şeffaf kaynak pikselleri ölçümlere girmez.
 
