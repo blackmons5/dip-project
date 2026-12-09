@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { randomInt, randomUUID } from "node:crypto";
-import { act, fresh, snapshot } from "@/core/game";
+import { act, fresh, snapshot, type Room } from "@/core/game";
+import { issueRoundImage } from "@/server/round-image-access";
 import { insert, read, mutate } from "@/server/store";
 const options = {
   httpOnly: true,
@@ -14,18 +15,18 @@ const fail = (e: unknown) =>
     { error: e instanceof Error ? e.message : "İstek işlenemedi." },
     { status: 400 },
   );
+function roomResponse(room: Room, token: string) {
+  const view = snapshot(room, token, Date.now());
+  return NextResponse.json(
+    { ...view, imageTicket: issueRoundImage(room, view, token) },
+    { headers: { "Cache-Control": "no-store" } },
+  );
+}
 export async function GET(req: NextRequest) {
   try {
     const pin = req.nextUrl.searchParams.get("pin") || "",
       row = await read(pin);
-    return NextResponse.json(
-      snapshot(
-        row.body,
-        req.cookies.get("room_" + pin)?.value || "",
-        Date.now(),
-      ),
-      { headers: { "Cache-Control": "no-store" } },
-    );
+    return roomResponse(row.body, req.cookies.get("room_" + pin)?.value || "");
   } catch (e) {
     return fail(e);
   }
@@ -57,7 +58,7 @@ export async function POST(req: NextRequest) {
         ),
       );
     }
-    const res = NextResponse.json(snapshot(room, token, Date.now()));
+    const res = roomResponse(room, token);
     if (["create", "join"].includes(b.op))
       res.cookies.set("room_" + pin, token, options);
     return res;

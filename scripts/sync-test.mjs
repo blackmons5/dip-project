@@ -30,9 +30,12 @@ assert.equal(s.start, t.start);
 assert.equal(s.correct, null);
 const image = base + "/api/image?pin=" + pin + "&round=0";
 assert.equal((await fetch(image)).status, 403);
+assert.ok(s.imageTicket?.value);
+const firstFrame = image + "&stage=0&ticket=" + s.imageTicket.value;
+assert.equal((await fetch(firstFrame, { headers: { cookie: b.cookie } })).status, 403);
 assert.equal(
   (
-    await fetch(image + "&stage=99", { headers: { cookie: a.cookie } })
+    await fetch(firstFrame, { headers: { cookie: a.cookie } })
   ).headers.get("content-type"),
   "image/webp",
 );

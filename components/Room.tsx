@@ -6,7 +6,8 @@ import { enableGameAudio, playGameSound } from "@/core/game-audio";
 import { createClient } from "@supabase/supabase-js";
 import QRCode from "qrcode";
 import Link from "next/link";
-type View = ReturnType<typeof snapshot>;
+import type { RoundImageTicket } from "@/server/round-image-access";
+type View = ReturnType<typeof snapshot> & { imageTicket?: RoundImageTicket };
 export default function Room({ pin }: { pin: string }) {
   const { t } = useLanguage();
   const [s, set] = useState<View | null>(null),
@@ -22,7 +23,18 @@ export default function Room({ pin }: { pin: string }) {
   const accept = useCallback((v: View) => {
     offset.current = v.now - Date.now();
     tick(v.now);
-    set(v);
+    set((previous) => {
+      const ticket = previous?.imageTicket;
+      if (
+        previous && ticket &&
+        previous.pin === v.pin &&
+        previous.idx === v.idx &&
+        previous.start === v.start &&
+        previous.status === v.status &&
+        ticket.expiresAt > v.now + 5000
+      ) return { ...v, imageTicket: ticket };
+      return v;
+    });
     joining(false);
     error("");
   }, []);
@@ -98,6 +110,8 @@ export default function Room({ pin }: { pin: string }) {
   const stage = s ? stageAt(s.start, now, roundMs) : 0;
   const sec = s ? secondsLeft(s.start, now, roundMs) : 0;
   const preparing = s !== null && now < s.start;
+  const imageStage = s?.status === "result" ? 4 : stage;
+  const imageTicket = s?.imageTicket?.value;
   const soundRound = s ? pin + ":" + s.idx : "";
   const status = s?.status;
   const answered = s?.me?.answer !== undefined;
@@ -212,8 +226,9 @@ export default function Room({ pin }: { pin: string }) {
           </h1>
           <RoomStageImage
             key={soundRound}
-            src={`/api/image?pin=${pin}&round=${s.idx}&stage=${s.status === "result" ? "son" : stage}`}
+            src={`/api/image?pin=${pin}&round=${s.idx}&stage=${imageStage}${imageTicket ? `&ticket=${imageTicket}` : ""}`}
             alt={t("Gizemli görsel")}
+            preparing={preparing}
             label={s.status === "result"
               ? t("Orijinal görsel")
               : `${t("Aşama")} ${stage + 1} / 5`}
@@ -279,14 +294,19 @@ export default function Room({ pin }: { pin: string }) {
     </main>
   );
 }
-function RoomStageImage({ src, alt, label }: { src: string; alt: string; label: string }) {
+function RoomStageImage({ src, alt, label, preparing }: {
+  src: string;
+  alt: string;
+  label: string;
+  preparing: boolean;
+}) {
   const [loaded, setLoaded] = useState<{ src: string; label: string } | null>(null);
   const sources = loaded && loaded.src !== src ? [loaded.src, src] : [src];
 
   return (
-    <div className="stagebox room-stagebox">
+    <div className="stagebox room-stagebox" aria-hidden={preparing}>
       {sources.map((source) => {
-        const pending = loaded !== null && loaded.src !== source;
+        const pending = preparing || (loaded !== null && loaded.src !== source);
         return (
           <img
             key={source}
@@ -300,7 +320,7 @@ function RoomStageImage({ src, alt, label }: { src: string; alt: string; label: 
           />
         );
       })}
-      <div className="stage-tag">{loaded?.label ?? label}</div>
+      {!preparing && <div className="stage-tag">{loaded?.label ?? label}</div>}
     </div>
   );
 }
