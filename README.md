@@ -31,7 +31,7 @@ Oyun sahibi, lobi ayarlarında her kategoriden kaç görsel kullanılacağını 
 
 ## Görseller ve algoritmalar
 
-`core/dataset.ts` içindeki soru tanımlarına karşılık gelen PNG dosyaları `assets/` klasöründedir. Soru bankası altı ayrı Manifest portresi, altı resmî Pokémon çizimi, sekiz futbolcu ve altı film yıldızı fotoğrafı içerir. Dosya bazında atıf ve lisanslar [görsel kaynakçasında](./GÖRSEL-KAYNAKLARI.md) bulunur. Görselleri değiştirmek için aynı dosya adlarını kullanın veya tanımları güncelleyin. Pokémon PNG’lerinde şeffaf arka plan kullanın. Nihai görselleri makul çözünürlükte hazırlayın. Sunucu güncel aşamayı kendi belirler ve yalnızca o aşamanın PNG çıktısını sunar. Orijinaller herkese açık klasörün dışındadır.
+`core/dataset.ts` içindeki soru tanımlarına karşılık gelen PNG dosyaları `assets/` klasöründedir. Soru bankası altı ayrı Manifest portresi, altı resmî Pokémon çizimi, sekiz futbolcu ve altı film yıldızı fotoğrafı içerir. Dosya bazında atıf ve lisanslar [görsel kaynakçasında](./GÖRSEL-KAYNAKLARI.md) bulunur. Görselleri değiştirmek için aynı dosya adlarını kullanın veya tanımları güncelleyin. Pokémon PNG’lerinde şeffaf arka plan kullanın. Nihai görselleri makul çözünürlükte hazırlayın. Aşama görselleri derlemede WebP olarak hazırlanır. Oyun API’si oda durumuna göre güncel aşamayı sunar. Kaynak PNG’ler herkese açık klasörün dışındadır.
 
 - **Gauss bulanıklaştırma** iki eksende normalize edilmiş Gauss çekirdeği uygular. Sigma ve tek sayılı çekirdek boyutu birlikte azaltılır. Laboratuvar OpenCV.js GaussianBlur kullanır.
 - **Eşikleme** alfa maskesini korur ve ağırlıklı gri ton değerini eşikle karşılaştırır. Başlangıç eşiği 255 siyah silüet verir. Düşen eşik iç ayrıntıları ortaya çıkarır.

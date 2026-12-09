@@ -24,7 +24,7 @@ export async function renderStage(
     raw: { width: raster.width, height: raster.height, channels: 4 },
   });
   if (groups[q.category].kind !== "threshold")
-    return foreground.png().toBuffer();
+    return foreground.webp({ quality: 82 }).toBuffer();
 
   // Process the Pokémon alone so the backdrop and logo stay intact at every stage.
   const sprite = await foreground
@@ -37,6 +37,6 @@ export async function renderStage(
   return sharp("assets/pokemon-backdrop.png")
     .resize({ width: 840 })
     .composite([{ input: sprite, left: 95, top: 48 }])
-    .png()
+    .webp({ quality: 82 })
     .toBuffer();
 }

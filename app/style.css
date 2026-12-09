@@ -461,6 +461,12 @@ label {
   height: 230px;
   image-rendering: pixelated;
 }
+.room-stagebox img {
+  grid-area: 1 / 1;
+}
+.room-stagebox .stage-pending {
+  visibility: hidden;
+}
 .stage-tag {
   position: absolute;
   bottom: 12px;

@@ -209,24 +209,14 @@ export default function Room({ pin }: { pin: string }) {
           <h1>
             {t(s.category)} <em>· {t(s.method)}</em>
           </h1>
-          <div className="stagebox">
-            <img
-              alt={t("Gizemli görsel")}
-              src={
-                "/api/image?pin=" +
-                pin +
-                "&round=" +
-                s.idx +
-                "&stage=" +
-                (s.status === "result" ? "son" : stage)
-              }
-            />
-            <div className="stage-tag">
-              {s.status === "result"
-                ? t("Orijinal görsel")
-                : t("Aşama") + " " + (stage + 1) + " / 5"}
-            </div>
-          </div>
+          <RoomStageImage
+            key={soundRound}
+            src={`/api/image?pin=${pin}&round=${s.idx}&stage=${s.status === "result" ? "son" : stage}`}
+            alt={t("Gizemli görsel")}
+            label={s.status === "result"
+              ? t("Orijinal görsel")
+              : `${t("Aşama")} ${stage + 1} / 5`}
+          />
           {s.status === "round" ? (
             <>
               <div className="spread">
@@ -284,6 +274,31 @@ export default function Room({ pin }: { pin: string }) {
         </section>
       )}
     </main>
+  );
+}
+function RoomStageImage({ src, alt, label }: { src: string; alt: string; label: string }) {
+  const [loaded, setLoaded] = useState<{ src: string; label: string } | null>(null);
+  const sources = loaded && loaded.src !== src ? [loaded.src, src] : [src];
+
+  return (
+    <div className="stagebox room-stagebox">
+      {sources.map((source) => {
+        const pending = loaded !== null && loaded.src !== source;
+        return (
+          <img
+            key={source}
+            src={source}
+            alt={pending ? "" : alt}
+            className={pending ? "stage-pending" : undefined}
+            fetchPriority="high"
+            onLoad={() => {
+              if (source === src) setLoaded({ src, label });
+            }}
+          />
+        );
+      })}
+      <div className="stage-tag">{loaded?.label ?? label}</div>
+    </div>
   );
 }
 function Ranking({ list }: { list: View["ranking"] }) {

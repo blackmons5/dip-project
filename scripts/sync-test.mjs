@@ -34,7 +34,7 @@ assert.equal(
   (
     await fetch(image + "&stage=99", { headers: { cookie: a.cookie } })
   ).headers.get("content-type"),
-  "image/png",
+  "image/webp",
 );
 const responses = await Promise.all([
   cmd("answer", { choice: 0 }, a.cookie),

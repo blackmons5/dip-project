@@ -99,6 +99,9 @@ export const questions = groups.flatMap((g, category) =>
     asset: `assets/${g.id}-${index}.png`,
   })),
 );
+export function stageImageFilename(q: (typeof questions)[number], stage: number) {
+  return `${groups[q.category].id}-${q.index}-${stage}.webp`;
+}
 export function shuffle<T>(items: readonly T[]): T[] {
   const copy = [...items];
   for (let i = copy.length - 1; i > 0; i--) {

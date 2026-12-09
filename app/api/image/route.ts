@@ -1,9 +1,11 @@
 import { NextRequest } from "next/server";
+import { readFile } from "node:fs/promises";
+import { stageImageFilename } from "@/core/dataset";
 import { renderStage } from "@/server/render-stage";
 import { read } from "@/server/store";
 import { snapshot, stageAt } from "@/core/game";
 
-const cache = new Map<string, Buffer>();
+const images = new Map<string, Promise<Buffer>>();
 export async function GET(req: NextRequest) {
   try {
     const pin = req.nextUrl.searchParams.get("pin") || "",
@@ -15,17 +17,23 @@ export async function GET(req: NextRequest) {
       Number(req.nextUrl.searchParams.get("round")) !== s.idx
     )
       return new Response(null, { status: 403 });
-    const q = r.deck[s.idx],
-      stage = s.status === "result" ? 4 : stageAt(s.start, now, s.roundMs),
-      key = q.asset + ":" + stage;
-    let png = cache.get(key);
-    if (!png) {
-      png = await renderStage(q, stage);
-      cache.set(key, png);
+    const q = r.deck[s.idx];
+    const stage = s.status === "result" ? 4 : stageAt(s.start, now, s.roundMs);
+    const filename = stageImageFilename(q, stage);
+    let image = images.get(filename);
+    if (!image) {
+      image = readFile(`public/practice/${filename}`).catch((error: NodeJS.ErrnoException) => {
+        if (error.code !== "ENOENT") throw error;
+        return renderStage(q, stage);
+      }).catch((error: unknown) => {
+        images.delete(filename);
+        throw error;
+      });
+      images.set(filename, image);
     }
-    return new Response(new Uint8Array(png), {
+    return new Response(new Uint8Array(await image), {
       headers: {
-        "Content-Type": "image/png",
+        "Content-Type": "image/webp",
         "Cache-Control": "private, no-store",
       },
     });
