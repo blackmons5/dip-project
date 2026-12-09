@@ -1,7 +1,7 @@
 "use client";
 import { useLanguage } from "@/components/Language";
 import { useEffect, useState, useCallback, useRef } from "react";
-import type { snapshot } from "@/core/game";
+import { ROUND_MS, stageAt, type snapshot } from "@/core/game";
 import { createClient } from "@supabase/supabase-js";
 import QRCode from "qrcode";
 import Link from "next/link";
@@ -89,10 +89,9 @@ export default function Room({ pin }: { pin: string }) {
       setBusy(false);
     }
   }
-  const stage = s
-      ? Math.min(4, Math.max(0, Math.floor((now - s.start) / 6000)))
-      : 0,
-    sec = s ? Math.max(0, Math.ceil((s.start + 30000 - now) / 1000)) : 0;
+  const roundMs = s?.roundMs ?? ROUND_MS;
+  const stage = s ? stageAt(s.start, now, roundMs) : 0;
+  const sec = s ? Math.max(0, Math.ceil((s.start + roundMs - now) / 1000)) : 0;
   return (
     <main className="work">
       <Link href="/" className="back">
@@ -219,7 +218,7 @@ export default function Room({ pin }: { pin: string }) {
                   {sec} {t("sn")}
                 </b>
               </div>
-              <progress max={30} value={sec} />
+              <progress max={roundMs / 1000} value={sec} />
               <div className="answers">
                 {s.choices.map((c, i) => (
                   <button

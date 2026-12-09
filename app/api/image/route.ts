@@ -16,7 +16,7 @@ export async function GET(req: NextRequest) {
     )
       return new Response(null, { status: 403 });
     const q = r.deck[s.idx],
-      stage = s.status === "result" ? 4 : stageAt(r.start, now),
+      stage = s.status === "result" ? 4 : stageAt(s.start, now, s.roundMs),
       key = q.asset + ":" + stage;
     let png = cache.get(key);
     if (!png) {

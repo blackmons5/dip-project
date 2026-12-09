@@ -23,7 +23,7 @@ Supabase ayarlanmamışsa odalar yerel Node.js işleminin belleğinde tutulur ve
 
 ## Tur ve senkronizasyon
 
-Dört kategori 6 Manifest üyesi, 6 Pokémon, 8 futbolcu ve 6 film yıldızı içerir. Sunucu oda kurulurken soru ve seçenek sıralarını Fisher–Yates ile karıştırır. Bir tur 30 saniyedir. Her 6 saniyede yeni aşama açılır. Doğru tahmin 1000, 800, 600, 400 veya 200 puan getirir. Yanlış veya süresi geçmiş yanıt puan getirmez. Tüm oyuncular yanıt verdiğinde sonuç erken açılır.
+Dört kategori 6 Manifest üyesi, 6 Pokémon, 8 futbolcu ve 6 film yıldızı içerir. Sunucu oda kurulurken soru ve seçenek sıralarını Fisher–Yates ile karıştırır. Yeni yarışma odalarında bir tur 10 saniyedir ve her 2 saniyede yeni bir aşama açılır. Tek oyunculu modda tur 30 saniye, aşama 6 saniyedir. Doğru tahmin 1000, 800, 600, 400 veya 200 puan getirir. Yanlış veya süresi geçmiş yanıt puan getirmez. Tüm oyuncular yanıt verdiğinde sonuç erken açılır.
 
 Oyun sahibi, lobi ayarlarında her kategoriden kaç görsel kullanılacağını seçer. Toplam 15 olmalıdır. Varsayılan dağılım sırasıyla 4 Manifest, 4 Pokémon, 4 futbolcu ve 3 film yıldızıdır. Sunucu görselleri seçilen kategorilerden rastgele ve tekrarsız çeker. Tek oyunculu oyun 26 görselin tamamını kullanır.
 

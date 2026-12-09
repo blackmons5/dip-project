@@ -10,6 +10,7 @@ import {
   questions,
 } from "@/core/dataset";
 import { useRouter } from "next/navigation";
+import { LOBBY_ROUND_MS } from "@/core/game";
 import {
   Gamepad2,
   Play,
@@ -102,7 +103,7 @@ export default function Home() {
             </span>
             <span>
               <Clock3 />
-              {t("30 sn / tur")}
+              {LOBBY_ROUND_MS / 1000} {t("sn / yarışma turu")}
             </span>
           </div>
         </div>

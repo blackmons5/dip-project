@@ -32,12 +32,23 @@ test("15 soruluk özel lobi, benzersiz dört seçenek ve ortak deste", () => {
   assert.equal(a.start, b.start);
   assert.throws(() => act(r, "a", "next", 0, -1, "", 3000));
   const correct = r.deck[0].choices.indexOf(r.deck[0].name);
-  act(r, "a", "answer", 0, correct, "", 7000);
+  act(r, "a", "answer", 0, correct, "", 3000);
   assert.equal(r.players.a.score, 800);
   assert.throws(() => act(r, "a", "answer", 0, correct, "", 8000));
+  assert.equal(a.roundMs, 10000);
+  assert.equal(phase(r, 10999), "round");
+  assert.equal(phase(r, 11000), "result");
+  assert.throws(() => act(r, "b", "answer", 0, correct, "", 11000));
+  assert.deepEqual(
+    [0, 1999, 2000, 4000, 6000, 8000, 9999].map((elapsed) =>
+      stageAt(a.start, a.start + elapsed, a.roundMs),
+    ),
+    [0, 0, 1, 2, 3, 4, 4],
+  );
+  delete r.roundMs;
+  assert.equal(snapshot(r, "host", 11000).roundMs, 30000);
+  assert.equal(phase(r, 11000), "round");
   assert.equal(phase(r, 31000), "result");
-  assert.throws(() => act(r, "b", "answer", 0, correct, "", 31000));
-  assert.equal(stageAt(1000, 30999), 4);
 });
 test("Varsayılan lobi ve geçersiz kategori adetleri", () => {
   const r = fresh("123456", "host", false);
@@ -67,6 +78,7 @@ test("Varsayılan lobi ve geçersiz kategori adetleri", () => {
 });
 test("Tek oyuncuda 26 tur ve final", () => {
   const r = fresh("123456", "host", true);
+  assert.equal(r.roundMs, 30000);
   assert.equal(questions.length, 26);
   assert.deepEqual(r.deck.map((q) => q.asset).sort(), questions.map((q) => q.asset).sort());
   for (let i = 0; i < 26; i++) {

@@ -19,7 +19,7 @@ export const english: Readonly<Record<string, string>> = {
     "The earlier you guess correctly, the more points you earn!",
   soru: "questions",
   "5 aşama": "5 stages",
-  "30 sn / tur": "30 s per round",
+  "sn / yarışma turu": "s per multiplayer round",
   "Oyun modları": "Game modes",
   "Tek oyuncu": "Single player",
   "Kendi hızında tahmin et, en yüksek puanı hedefle.":

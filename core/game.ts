@@ -1,8 +1,8 @@
 import { deck, groups, validateCategoryCounts } from "./dataset";
-export const ROUND_MS = 30000,
-  STAGE_MS = 6000;
-export const stageAt = (start: number, now: number) =>
-  Math.min(4, Math.max(0, Math.floor((now - start) / STAGE_MS)));
+export const ROUND_MS = 30000;
+export const LOBBY_ROUND_MS = 10000;
+export const stageAt = (start: number, now: number, roundMs = ROUND_MS) =>
+  Math.min(4, Math.max(0, Math.floor((now - start) / (roundMs / 5))));
 export const points = (stage: number) => 1000 - 200 * stage;
 export type Player = {
   name: string;
@@ -17,6 +17,7 @@ export type Room = {
   status: "lobby" | "round" | "result" | "final";
   idx: number;
   start: number;
+  roundMs?: number;
   players: Record<string, Player>;
   deck: ReturnType<typeof deck>;
 };
@@ -28,12 +29,13 @@ export function fresh(pin: string, host: string, solo: boolean, categoryCounts?:
     status: solo ? "round" : "lobby",
     idx: 0,
     start: Date.now(),
+    roundMs: solo ? ROUND_MS : LOBBY_ROUND_MS,
     players: solo ? { [host]: { name: "Sen", score: 0 } } : {},
     deck: deck(solo ? undefined : validateCategoryCounts(categoryCounts)),
   };
 }
 export function phase(r: Room, now: number) {
-  return r.status === "round" && now >= r.start + ROUND_MS
+  return r.status === "round" && now >= r.start + (r.roundMs ?? ROUND_MS)
     ? "result"
     : r.status;
 }
@@ -78,7 +80,9 @@ export function act(
       throw Error("Yanıt kabul edilmedi.");
     const q = r.deck[r.idx];
     p.answer = choice;
-    p.earned = q.choices[choice] === q.name ? points(stageAt(r.start, now)) : 0;
+    p.earned = q.choices[choice] === q.name
+      ? points(stageAt(r.start, now, r.roundMs))
+      : 0;
     p.score += p.earned;
     if (Object.values(r.players).every((x) => x.answer !== undefined))
       r.status = "result";
@@ -118,6 +122,7 @@ export function snapshot(r: Room, token: string, now: number) {
     idx: r.idx,
     total: r.deck.length,
     start: r.start,
+    roundMs: r.roundMs ?? ROUND_MS,
     now,
     category: g.title,
     method: g.method,
