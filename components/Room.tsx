@@ -2,6 +2,7 @@
 import { useLanguage } from "@/components/Language";
 import { useEffect, useState, useCallback, useRef } from "react";
 import { ROUND_MS, stageAt, type snapshot } from "@/core/game";
+import { enableGameAudio, playGameSound } from "@/core/game-audio";
 import { createClient } from "@supabase/supabase-js";
 import QRCode from "qrcode";
 import Link from "next/link";
@@ -16,6 +17,8 @@ export default function Room({ pin }: { pin: string }) {
     [busy, setBusy] = useState(false);
   const offset = useRef(0),
     seq = useRef(0);
+  const lastTick = useRef<{ round: string; seconds: number } | null>(null);
+  const lastResult = useRef("");
   const accept = useCallback((v: View) => {
     offset.current = v.now - Date.now();
     tick(v.now);
@@ -73,6 +76,7 @@ export default function Room({ pin }: { pin: string }) {
     };
   }, [pin, refresh]);
   async function send(op: string, extra: Record<string, unknown> = {}) {
+    void enableGameAudio();
     setBusy(true);
     try {
       const res = await fetch("/api/game", {
@@ -83,6 +87,7 @@ export default function Room({ pin }: { pin: string }) {
       if (!res.ok) throw Error(v.error);
       seq.current++;
       accept(v);
+      if (op === "answer" && v.status === "round") playGameSound("submitted");
     } catch (e) {
       error((e as Error).message);
     } finally {
@@ -92,6 +97,22 @@ export default function Room({ pin }: { pin: string }) {
   const roundMs = s?.roundMs ?? ROUND_MS;
   const stage = s ? stageAt(s.start, now, roundMs) : 0;
   const sec = s ? Math.max(0, Math.ceil((s.start + roundMs - now) / 1000)) : 0;
+  const soundRound = s ? pin + ":" + s.idx : "";
+  const status = s?.status;
+  const answered = s?.me?.answer !== undefined;
+  const earned = s?.me?.earned ?? 0;
+  useEffect(() => {
+    if (status === "round" && !answered && sec > 0) {
+      const previous = lastTick.current;
+      if (previous?.round === soundRound && sec >= previous.seconds) return;
+      lastTick.current = { round: soundRound, seconds: sec };
+      playGameSound(sec % 2 === 0 ? "tick" : "tock");
+    }
+    if (status === "result" && lastResult.current !== soundRound) {
+      lastResult.current = soundRound;
+      playGameSound(answered ? (earned > 0 ? "correct" : "incorrect") : "reveal");
+    }
+  }, [answered, earned, sec, soundRound, status]);
   return (
     <main className="work">
       <Link href="/" className="back">

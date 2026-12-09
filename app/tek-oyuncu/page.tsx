@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { deck, groups } from "@/core/dataset";
 import { ROUND_MS, points, stageAt } from "@/core/game";
+import { enableGameAudio, playGameSound } from "@/core/game-audio";
 import { StageImage } from "@/components/StageImage";
 type Question = ReturnType<typeof deck>[number];
 export default function Solo() {
@@ -95,6 +96,7 @@ function SoloRound({
     const earned = choice === q.name ? points(stageAt(start, time)) : 0;
     setAnswer({ choice, earned });
     onScore(earned);
+    void enableGameAudio().then(() => playGameSound(earned ? "correct" : "incorrect"));
   }
   return (
     <>
