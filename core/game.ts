@@ -3,6 +3,8 @@ export const ROUND_MS = 30000;
 export const LOBBY_ROUND_MS = 10000;
 export const stageAt = (start: number, now: number, roundMs = ROUND_MS) =>
   Math.min(4, Math.max(0, Math.floor((now - start) / (roundMs / 5))));
+export const secondsLeft = (start: number, now: number, roundMs = ROUND_MS) =>
+  Math.ceil(Math.max(0, Math.min(roundMs, start + roundMs - now)) / 1000);
 export const points = (stage: number) => 1000 - 200 * stage;
 export type Player = {
   name: string;
@@ -18,6 +20,7 @@ export type Room = {
   idx: number;
   start: number;
   roundMs?: number;
+  scoreByTime?: boolean;
   players: Record<string, Player>;
   deck: ReturnType<typeof deck>;
 };
@@ -30,6 +33,7 @@ export function fresh(pin: string, host: string, solo: boolean, categoryCounts?:
     idx: 0,
     start: Date.now(),
     roundMs: solo ? ROUND_MS : LOBBY_ROUND_MS,
+    scoreByTime: !solo,
     players: solo ? { [host]: { name: "Sen", score: 0 } } : {},
     deck: deck(solo ? undefined : validateCategoryCounts(categoryCounts)),
   };
@@ -71,6 +75,7 @@ export function act(
   if (op === "answer") {
     if (
       state !== "round" ||
+      now < r.start ||
       !p ||
       p.answer !== undefined ||
       !Number.isInteger(choice) ||
@@ -80,9 +85,12 @@ export function act(
       throw Error("Yanıt kabul edilmedi.");
     const q = r.deck[r.idx];
     p.answer = choice;
-    p.earned = q.choices[choice] === q.name
-      ? points(stageAt(r.start, now, r.roundMs))
-      : 0;
+    p.earned = 0;
+    if (q.choices[choice] === q.name) {
+      p.earned = r.scoreByTime
+        ? secondsLeft(r.start, now, r.roundMs) * 10
+        : points(stageAt(r.start, now, r.roundMs));
+    }
     p.score += p.earned;
     if (Object.values(r.players).every((x) => x.answer !== undefined))
       r.status = "result";

@@ -1,7 +1,7 @@
 "use client";
 import { useLanguage } from "@/components/Language";
 import { useEffect, useState, useCallback, useRef } from "react";
-import { ROUND_MS, stageAt, type snapshot } from "@/core/game";
+import { ROUND_MS, secondsLeft, stageAt, type snapshot } from "@/core/game";
 import { enableGameAudio, playGameSound } from "@/core/game-audio";
 import { createClient } from "@supabase/supabase-js";
 import QRCode from "qrcode";
@@ -96,7 +96,7 @@ export default function Room({ pin }: { pin: string }) {
   }
   const roundMs = s?.roundMs ?? ROUND_MS;
   const stage = s ? stageAt(s.start, now, roundMs) : 0;
-  const sec = s ? Math.max(0, Math.ceil((s.start + roundMs - now) / 1000)) : 0;
+  const sec = s ? secondsLeft(s.start, now, roundMs) : 0;
   const soundRound = s ? pin + ":" + s.idx : "";
   const status = s?.status;
   const answered = s?.me?.answer !== undefined;

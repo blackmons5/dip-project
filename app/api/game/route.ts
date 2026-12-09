@@ -31,6 +31,7 @@ export async function GET(req: NextRequest) {
   }
 }
 export async function POST(req: NextRequest) {
+  const receivedAt = Date.now();
   try {
     const b = await req.json();
     let pin = String(b.pin || ""),
@@ -52,7 +53,7 @@ export async function POST(req: NextRequest) {
           b.round,
           b.choice,
           String(b.name || "").trim(),
-          Date.now(),
+          b.op === "answer" ? receivedAt : Date.now(),
         ),
       );
     }

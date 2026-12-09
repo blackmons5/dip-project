@@ -33,7 +33,7 @@ test("15 soruluk özel lobi, benzersiz dört seçenek ve ortak deste", () => {
   assert.throws(() => act(r, "a", "next", 0, -1, "", 3000));
   const correct = r.deck[0].choices.indexOf(r.deck[0].name);
   act(r, "a", "answer", 0, correct, "", 3000);
-  assert.equal(r.players.a.score, 800);
+  assert.equal(r.players.a.score, 80);
   assert.throws(() => act(r, "a", "answer", 0, correct, "", 8000));
   assert.equal(a.roundMs, 10000);
   assert.equal(phase(r, 10999), "round");
@@ -49,6 +49,32 @@ test("15 soruluk özel lobi, benzersiz dört seçenek ve ortak deste", () => {
   assert.equal(snapshot(r, "host", 11000).roundMs, 30000);
   assert.equal(phase(r, 11000), "round");
   assert.equal(phase(r, 31000), "result");
+});
+test("Doğru yarışma yanıtı kalan saniyenin 10 katı puan getirir", () => {
+  const r = fresh("123456", "host", false);
+  const answers = [
+    { token: "first", elapsed: 0, earned: 100 },
+    { token: "wrong", elapsed: 500, earned: 0 },
+    { token: "nine", elapsed: 1000, earned: 90 },
+    { token: "last", elapsed: 9999, earned: 10 },
+  ];
+  for (const { token } of answers) act(r, token, "join", 0, -1, token, 0);
+  act(r, "host", "next", 0, -1, "", 1000);
+  const { choices, name } = r.deck[0];
+  const correct = choices.indexOf(name);
+  assert.throws(() => act(r, "first", "answer", 0, correct, "", r.start - 1));
+  for (const { token, elapsed, earned } of answers) {
+    const choice = token === "wrong" ? (correct + 1) % choices.length : correct;
+    act(r, token, "answer", 0, choice, "", r.start + elapsed);
+    assert.equal(r.players[token].score, earned);
+  }
+  const legacy = fresh("654321", "host", false);
+  delete legacy.scoreByTime;
+  act(legacy, "a", "join", 0, -1, "a", 0);
+  act(legacy, "host", "next", 0, -1, "", 1000);
+  const legacyCorrect = legacy.deck[0].choices.indexOf(legacy.deck[0].name);
+  act(legacy, "a", "answer", 0, legacyCorrect, "", 3000);
+  assert.equal(legacy.players.a.score, 800);
 });
 test("Varsayılan lobi ve geçersiz kategori adetleri", () => {
   const r = fresh("123456", "host", false);
