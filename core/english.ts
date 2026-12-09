@@ -1,5 +1,12 @@
 export const english: Readonly<Record<string, string>> = {
-  "Bonus Tur (?)": "Bonus Round (?)",
+  "Lobi ayarları": "Lobby settings",
+  "15 görseli kategorilere dağıt. Görseller rastgele seçilir.":
+    "Split 15 images across the categories. Images are picked at random.",
+  "Seçilen görsel": "Images selected",
+  "Kategori adetleri geçersiz. Toplam 15 görsel seç.":
+    "Invalid category counts. Select 15 images in total.",
+  "Bu oda eski oyun sürümünde oluşturuldu. Yeni bir oda kur.":
+    "This room was created in an older game version. Create a new room.",
   "Seçilen aşama": "Selected stage",
   "Oyun salonu": "Game lobby",
   Laboratuvar: "Laboratory",

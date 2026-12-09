@@ -40,7 +40,7 @@ export async function POST(req: NextRequest) {
       token = randomUUID();
       do {
         pin = String(randomInt(100000, 1000000));
-        room = fresh(pin, token, b.solo === true);
+        room = fresh(pin, token, b.solo === true, b.categoryCounts);
       } while (!(await insert(room)));
     } else {
       if (b.op === "join") token = randomUUID();

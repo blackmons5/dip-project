@@ -28,8 +28,3 @@ Fotoğraflar oyun için küçültülüp PNG biçimine dönüştürüldü. Manife
 - **Tom Cruise** · Kevin Paul · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0) · [Kaynak](https://commons.wikimedia.org/wiki/File:Tom_Cruise_at_53rd_Saturn_Awards_2026-01.jpg)
 - **Margot Robbie** · Ondine Goat · [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en) · [Kaynak](https://commons.wikimedia.org/wiki/File:Margot_Robbie_Wuthering_Heights_premiere_(cropped).jpg)
 - **Will Smith** · TechCrunch · [CC BY 2.0](https://creativecommons.org/licenses/by/2.0) · [Kaynak](https://commons.wikimedia.org/wiki/File:TechCrunch_Disrupt_San_Francisco_2019_-_Day_1_(48834070763)_(cropped).jpg)
-- **Shahram** · Proje sahibi tarafından sağlanan portre.
-- **Zahra** · Proje sahibi tarafından sağlanan portre.
-- **Aslı Bay** · Proje sahibi tarafından sağlanan portre.
-- **Hilal** · Proje sahibi tarafından sağlanan portre.
-- **Cafer Çalışkan** · Proje sahibi tarafından sağlanan portre.

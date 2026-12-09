@@ -1,4 +1,5 @@
 import { createClient } from "@supabase/supabase-js";
+import { groups } from "@/core/dataset";
 import type { Room } from "@/core/game";
 type Row = { body: Room; rev: number };
 const root = globalThis as typeof globalThis & { rooms?: Map<string, Row> };
@@ -14,6 +15,11 @@ const db =
 function check() {
   if (!db && process.env.VERCEL)
     throw Error("Sunucuda Supabase bağlantısı yapılandırılmalı.");
+}
+function checkRoom(row: Row) {
+  if (row.body.deck.some(({ category }) => !groups[category]))
+    throw Error("Bu oda eski oyun sürümünde oluşturuldu. Yeni bir oda kur.");
+  return row;
 }
 export async function insert(body: Room) {
   check();
@@ -31,7 +37,7 @@ export async function read(pin: string): Promise<Row> {
   check();
   if (!db) {
     const r = local.get(pin);
-    if (r) return structuredClone(r);
+    if (r) return checkRoom(structuredClone(r));
   } else {
     const { data, error } = await db
       .from("game_rooms")
@@ -39,7 +45,7 @@ export async function read(pin: string): Promise<Row> {
       .eq("pin", pin)
       .maybeSingle();
     if (error) throw Error("Oyun deposuna erişilemedi.");
-    if (data) return data as Row;
+    if (data) return checkRoom(data as Row);
   }
   throw Error("Bu PIN ile bir oyun bulunamadı.");
 }

@@ -57,14 +57,40 @@ export const groups = [
       "Will Smith",
     ],
   },
-  {
-    id: "bonus",
-    title: "Bonus Tur (?)",
-    kind: "pixel",
-    method: "Pikselleştirme",
-    names: ["Shahram", "Zahra", "Aslı Bay", "Hilal", "Cafer Çalışkan"],
-  },
 ] as const;
+export type CategoryCounts = Record<(typeof groups)[number]["id"], number>;
+export const LOBBY_SIZE = 15;
+export const defaultCategoryCounts: Readonly<CategoryCounts> = {
+  blur: 4,
+  threshold: 4,
+  pixel: 4,
+  noise: 3,
+};
+
+export function categoryCountsTotal(counts: Readonly<CategoryCounts>) {
+  return groups.reduce((total, { id }) => total + counts[id], 0);
+}
+
+export function validateCategoryCounts(value: unknown): Readonly<CategoryCounts> {
+  if (value === undefined) return defaultCategoryCounts;
+  if (typeof value === "object" && value !== null && !Array.isArray(value)) {
+    const counts = value as CategoryCounts;
+    if (
+      Object.keys(counts).length === groups.length &&
+      groups.every(({ id, names }) =>
+        Object.hasOwn(counts, id) &&
+        Number.isInteger(counts[id]) &&
+        counts[id] >= 0 &&
+        counts[id] <= names.length,
+      ) &&
+      categoryCountsTotal(counts) === LOBBY_SIZE
+    ) {
+      return counts;
+    }
+  }
+  throw Error("Kategori adetleri geçersiz. Toplam 15 görsel seç.");
+}
+
 export const questions = groups.flatMap((g, category) =>
   Array.from(g.names, (name, index) => ({
     name,
@@ -81,8 +107,13 @@ export function shuffle<T>(items: readonly T[]): T[] {
   }
   return copy;
 }
-export function deck() {
-  return shuffle(questions).map((q) => ({
+export function deck(counts?: Readonly<CategoryCounts>) {
+  const selected = counts
+    ? groups.flatMap(({ id }, category) =>
+        shuffle(questions.filter((q) => q.category === category)).slice(0, counts[id]),
+      )
+    : questions;
+  return shuffle(selected).map((q) => ({
     ...q,
     choices: shuffle([
       q.name,

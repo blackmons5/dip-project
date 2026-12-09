@@ -400,6 +400,30 @@ label {
   position: relative;
   width: 90%;
 }
+.lobby-settings {
+  margin: auto;
+  color: inherit;
+  max-height: calc(100dvh - 2rem);
+  overflow: auto;
+}
+.lobby-settings::backdrop {
+  background: #100a18c9;
+}
+.lobby-settings h2 {
+  padding-right: 30px;
+}
+.lobby-counts {
+  display: grid;
+  gap: 8px;
+  margin: 16px 0;
+}
+.lobby-counts label {
+  grid-template-columns: 1fr auto;
+  align-items: center;
+}
+.lobby-total {
+  font-weight: 700;
+}
 .close {
   position: absolute;
   right: 14px;

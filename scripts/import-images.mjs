@@ -48,7 +48,7 @@ const plain = (s) =>
     .trim();
 for (const [category, g] of groups.entries())
   for (const [idx, name] of g.names.entries()) {
-    if (category === 0 || g.id === "bonus") {
+    if (category === 0) {
       credits.push(
         "- **" + name + "** · Proje sahibi tarafından sağlanan portre.",
       );

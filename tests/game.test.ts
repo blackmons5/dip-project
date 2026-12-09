@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { fresh, act, snapshot, stageAt, phase } from "../core/game";
-import { questions } from "../core/dataset";
+import { defaultCategoryCounts, groups, questions } from "../core/dataset";
 import {
   defaults,
   gaussian,
@@ -11,16 +11,13 @@ import {
   reveal,
 } from "../core/dip";
 import { metrics } from "../core/metrics";
-test("26 normal ve 5 bonus soru, benzersiz dört seçenek ve ortak deste", (t) => {
-  // A predictable shuffle moves a bonus card out of the final five.
-  t.mock.method(Math, "random", () => 0);
-  const r = fresh("123456", "host", false);
+test("15 soruluk özel lobi, benzersiz dört seçenek ve ortak deste", () => {
+  const r = fresh("123456", "host", false, { blur: 0, threshold: 6, pixel: 8, noise: 1 });
   assert.deepEqual(
-    [0, 1, 2, 3, 4].map((c) => questions.filter((q) => q.category === c).length),
-    [6, 6, 8, 6, 5],
+    groups.map((_, category) => r.deck.filter((q) => q.category === category).length),
+    [0, 6, 8, 1],
   );
-  assert.ok(r.deck.slice(0, 26).some(q => q.category === 4));
-  assert.deepEqual(r.deck.map(q => q.name).sort(), questions.map(q => q.name).sort());
+  assert.equal(new Set(r.deck.map((q) => q.asset)).size, 15);
   for (const q of r.deck) {
     assert.equal(new Set(q.choices).size, 4);
     assert.ok(q.choices.includes(q.name));
@@ -30,6 +27,7 @@ test("26 normal ve 5 bonus soru, benzersiz dört seçenek ve ortak deste", (t) =
   const a = snapshot(r, "a", 1000),
     b = snapshot(r, "b", 1000);
   assert.deepEqual(a.choices, b.choices);
+  assert.equal(a.total, 15);
   assert.equal(a.correct, null);
   assert.equal(a.start, b.start);
   assert.throws(() => act(r, "a", "next", 0, -1, "", 3000));
@@ -41,9 +39,37 @@ test("26 normal ve 5 bonus soru, benzersiz dört seçenek ve ortak deste", (t) =
   assert.throws(() => act(r, "b", "answer", 0, correct, "", 31000));
   assert.equal(stageAt(1000, 30999), 4);
 });
-test("31 tur ve final", () => {
+test("Varsayılan lobi ve geçersiz kategori adetleri", () => {
+  const r = fresh("123456", "host", false);
+  assert.deepEqual(
+    groups.map((_, category) => r.deck.filter((q) => q.category === category).length),
+    Object.values(defaultCategoryCounts),
+  );
+  for (const counts of [
+    null,
+    { blur: 4, threshold: 4, pixel: 4 },
+    { blur: 7, threshold: 1, pixel: 4, noise: 3 },
+    { blur: -1, threshold: 6, pixel: 7, noise: 3 },
+    { blur: 4.5, threshold: 3.5, pixel: 4, noise: 3 },
+    { blur: "4", threshold: 4, pixel: 4, noise: 3 },
+    { blur: 4, threshold: 4, pixel: 4, noise: 4 },
+    { ...defaultCategoryCounts, extra: 0 },
+  ]) {
+    assert.throws(() => fresh("123456", "host", false, counts), /Kategori adetleri/);
+  }
+  act(r, "a", "join", 0, -1, "a", 0);
+  act(r, "host", "next", 0, -1, "", 0);
+  for (let i = 0; i < 15; i++) {
+    act(r, "a", "answer", i, 0, "", r.start + 100);
+    act(r, "host", "next", i, 0, "", r.start + 200);
+  }
+  assert.equal(r.status, "final");
+});
+test("Tek oyuncuda 26 tur ve final", () => {
   const r = fresh("123456", "host", true);
-  for (let i = 0; i < 31; i++) {
+  assert.equal(questions.length, 26);
+  assert.deepEqual(r.deck.map((q) => q.asset).sort(), questions.map((q) => q.asset).sort());
+  for (let i = 0; i < 26; i++) {
     act(r, "host", "answer", i, 0, "", r.start + 100);
     act(r, "host", "next", i, 0, "", r.start + 200);
   }

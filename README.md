@@ -1,6 +1,6 @@
 # Piksel Arena
 
-Üniversite düzeyinde dijital görüntü işleme dersi için Türkçe, 31 soruluk bir tahmin oyunu. Next.js App Router, TypeScript, Tailwind CSS ve OpenCV.js kullanır. Oyun sunucusu Next.js API yollarında çalışır.
+Üniversite düzeyinde dijital görüntü işleme dersi için Türkçe, 26 görsellik bir tahmin oyunu. Next.js App Router, TypeScript, Tailwind CSS ve OpenCV.js kullanır. Oyun sunucusu Next.js API yollarında çalışır.
 
 ## Yerel kurulum
 
@@ -25,7 +25,9 @@ Supabase ayarlanmamışsa odalar yerel Node.js işleminin belleğinde tutulur ve
 
 Dört kategori 6 Manifest üyesi, 6 Pokémon, 8 futbolcu ve 6 film yıldızı içerir. Sunucu oda kurulurken soru ve seçenek sıralarını Fisher–Yates ile karıştırır. Bir tur 30 saniyedir. Her 6 saniyede yeni aşama açılır. Doğru tahmin 1000, 800, 600, 400 veya 200 puan getirir. Yanlış veya süresi geçmiş yanıt puan getirmez. Tüm oyuncular yanıt verdiğinde sonuç erken açılır.
 
-İstemci saat farkını sunucunun gönderdiği zamanla düzeltir. Sunucu her yanıtta süreyi ve aşamayı tekrar hesaplar. Sürüm denetimli güncelleme eşzamanlı yanıtların birbirini ezmesini engeller. Oyun sahibi sonuçtan sonraki tura ilerler. Beş bonus portresi, 26 normal soruyla birlikte her yeni oyunda karıştırılır. Her soru bir kez çıkar ve aynı puanlama uygulanır. 31. sorudan sonra podyum gösterilir. Geçici katılımcı kimliği odaya özel HttpOnly çerezindedir. Sayfa yenilendiğinde korunur. Lobi listesi odaya katılanları gösterir.
+Oyun sahibi, lobi ayarlarında her kategoriden kaç görsel kullanılacağını seçer. Toplam 15 olmalıdır. Varsayılan dağılım sırasıyla 4 Manifest, 4 Pokémon, 4 futbolcu ve 3 film yıldızıdır. Sunucu görselleri seçilen kategorilerden rastgele ve tekrarsız çeker. Tek oyunculu oyun 26 görselin tamamını kullanır.
+
+İstemci saat farkını sunucunun gönderdiği zamanla düzeltir. Sunucu her yanıtta süreyi ve aşamayı tekrar hesaplar. Sürüm denetimli güncelleme eşzamanlı yanıtların birbirini ezmesini engeller. Oyun sahibi sonuçtan sonraki tura ilerler. Son sorudan sonra podyum gösterilir. Geçici katılımcı kimliği odaya özel HttpOnly çerezindedir. Sayfa yenilendiğinde korunur. Lobi listesi odaya katılanları gösterir.
 
 ## Görseller ve algoritmalar
 

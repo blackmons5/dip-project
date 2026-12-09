@@ -1,4 +1,4 @@
-import { deck, groups } from "./dataset";
+import { deck, groups, validateCategoryCounts } from "./dataset";
 export const ROUND_MS = 30000,
   STAGE_MS = 6000;
 export const stageAt = (start: number, now: number) =>
@@ -20,7 +20,7 @@ export type Room = {
   players: Record<string, Player>;
   deck: ReturnType<typeof deck>;
 };
-export function fresh(pin: string, host: string, solo: boolean): Room {
+export function fresh(pin: string, host: string, solo: boolean, categoryCounts?: unknown): Room {
   return {
     pin,
     host,
@@ -29,7 +29,7 @@ export function fresh(pin: string, host: string, solo: boolean): Room {
     idx: 0,
     start: Date.now(),
     players: solo ? { [host]: { name: "Sen", score: 0 } } : {},
-    deck: deck(),
+    deck: deck(solo ? undefined : validateCategoryCounts(categoryCounts)),
   };
 }
 export function phase(r: Room, now: number) {
