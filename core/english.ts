@@ -1,4 +1,5 @@
 export const english: Readonly<Record<string, string>> = {
+  "Tur başlamak üzere…": "Round about to start…",
   "Lobi ayarları": "Lobby settings",
   "15 görseli kategorilere dağıt. Görseller rastgele seçilir.":
     "Split 15 images across the categories. Images are picked at random.",

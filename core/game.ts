@@ -1,6 +1,7 @@
 import { deck, groups, validateCategoryCounts } from "./dataset";
 export const ROUND_MS = 30000;
 export const LOBBY_ROUND_MS = 10000;
+const LOBBY_PREVIEW_MS = 2500;
 export const stageAt = (start: number, now: number, roundMs = ROUND_MS) =>
   Math.min(4, Math.max(0, Math.floor((now - start) / (roundMs / 5))));
 export const secondsLeft = (start: number, now: number, roundMs = ROUND_MS) =>
@@ -108,7 +109,7 @@ export function act(
     return;
   }
   if (state === "result") r.idx++;
-  r.start = now;
+  r.start = now + (r.solo ? 0 : LOBBY_PREVIEW_MS);
   r.status = "round";
   Object.values(r.players).forEach((x) => {
     delete x.answer;

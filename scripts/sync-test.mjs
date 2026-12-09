@@ -36,6 +36,7 @@ assert.equal(
   ).headers.get("content-type"),
   "image/webp",
 );
+await new Promise((resolve) => setTimeout(resolve, Math.max(0, s.start - s.now)));
 const responses = await Promise.all([
   cmd("answer", { choice: 0 }, a.cookie),
   cmd("answer", { choice: 0 }, a.cookie),

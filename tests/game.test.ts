@@ -24,21 +24,22 @@ test("15 soruluk özel lobi, benzersiz dört seçenek ve ortak deste", () => {
   }
   for (const player of ["a", "b"]) act(r, player, "join", 0, -1, player, 0);
   act(r, "host", "next", 0, -1, "", 1000);
-  const a = snapshot(r, "a", 1000),
-    b = snapshot(r, "b", 1000);
+  assert.equal(r.start, 3500);
+  const a = snapshot(r, "a", r.start),
+    b = snapshot(r, "b", r.start);
   assert.deepEqual(a.choices, b.choices);
   assert.equal(a.total, 15);
   assert.equal(a.correct, null);
   assert.equal(a.start, b.start);
-  assert.throws(() => act(r, "a", "next", 0, -1, "", 3000));
+  assert.throws(() => act(r, "a", "next", 0, -1, "", r.start + 2000));
   const correct = r.deck[0].choices.indexOf(r.deck[0].name);
-  act(r, "a", "answer", 0, correct, "", 3000);
+  act(r, "a", "answer", 0, correct, "", r.start + 2000);
   assert.equal(r.players.a.score, 80);
-  assert.throws(() => act(r, "a", "answer", 0, correct, "", 8000));
+  assert.throws(() => act(r, "a", "answer", 0, correct, "", r.start + 7000));
   assert.equal(a.roundMs, 10000);
-  assert.equal(phase(r, 10999), "round");
-  assert.equal(phase(r, 11000), "result");
-  assert.throws(() => act(r, "b", "answer", 0, correct, "", 11000));
+  assert.equal(phase(r, r.start + 9999), "round");
+  assert.equal(phase(r, r.start + 10000), "result");
+  assert.throws(() => act(r, "b", "answer", 0, correct, "", r.start + 10000));
   assert.deepEqual(
     [0, 1999, 2000, 4000, 6000, 8000, 9999].map((elapsed) =>
       stageAt(a.start, a.start + elapsed, a.roundMs),
@@ -46,9 +47,9 @@ test("15 soruluk özel lobi, benzersiz dört seçenek ve ortak deste", () => {
     [0, 0, 1, 2, 3, 4, 4],
   );
   delete r.roundMs;
-  assert.equal(snapshot(r, "host", 11000).roundMs, 30000);
-  assert.equal(phase(r, 11000), "round");
-  assert.equal(phase(r, 31000), "result");
+  assert.equal(snapshot(r, "host", r.start + 10000).roundMs, 30000);
+  assert.equal(phase(r, r.start + 10000), "round");
+  assert.equal(phase(r, r.start + 30000), "result");
 });
 test("Doğru yarışma yanıtı kalan saniyenin 10 katı puan getirir", () => {
   const r = fresh("123456", "host", false);
@@ -73,7 +74,7 @@ test("Doğru yarışma yanıtı kalan saniyenin 10 katı puan getirir", () => {
   act(legacy, "a", "join", 0, -1, "a", 0);
   act(legacy, "host", "next", 0, -1, "", 1000);
   const legacyCorrect = legacy.deck[0].choices.indexOf(legacy.deck[0].name);
-  act(legacy, "a", "answer", 0, legacyCorrect, "", 3000);
+  act(legacy, "a", "answer", 0, legacyCorrect, "", legacy.start + 2000);
   assert.equal(legacy.players.a.score, 800);
 });
 test("Varsayılan lobi ve geçersiz kategori adetleri", () => {

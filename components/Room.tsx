@@ -97,12 +97,13 @@ export default function Room({ pin }: { pin: string }) {
   const roundMs = s?.roundMs ?? ROUND_MS;
   const stage = s ? stageAt(s.start, now, roundMs) : 0;
   const sec = s ? secondsLeft(s.start, now, roundMs) : 0;
+  const preparing = s !== null && now < s.start;
   const soundRound = s ? pin + ":" + s.idx : "";
   const status = s?.status;
   const answered = s?.me?.answer !== undefined;
   const earned = s?.me?.earned ?? 0;
   useEffect(() => {
-    if (status === "round" && !answered && sec > 0) {
+    if (status === "round" && !preparing && !answered && sec > 0) {
       const previous = lastTick.current;
       if (previous?.round === soundRound && sec >= previous.seconds) return;
       lastTick.current = { round: soundRound, seconds: sec };
@@ -112,7 +113,7 @@ export default function Room({ pin }: { pin: string }) {
       lastResult.current = soundRound;
       playGameSound(answered ? (earned > 0 ? "correct" : "incorrect") : "reveal");
     }
-  }, [answered, earned, sec, soundRound, status]);
+  }, [answered, earned, preparing, sec, soundRound, status]);
   return (
     <main className="work">
       <Link href="/" className="back">
@@ -221,7 +222,9 @@ export default function Room({ pin }: { pin: string }) {
             <>
               <div className="spread">
                 <b>
-                  {s.me?.answer !== undefined
+                  {preparing
+                    ? t("Tur başlamak üzere…")
+                    : s.me?.answer !== undefined
                     ? t("Yanıtın kaydedildi")
                     : t("Görselde kim var?")}
                 </b>
@@ -234,7 +237,7 @@ export default function Room({ pin }: { pin: string }) {
                 {s.choices.map((c, i) => (
                   <button
                     disabled={
-                      busy || !s.me || s.me.answer !== undefined || sec === 0
+                      busy || preparing || !s.me || s.me.answer !== undefined || sec === 0
                     }
                     key={c}
                     onClick={() => send("answer", { choice: i })}
